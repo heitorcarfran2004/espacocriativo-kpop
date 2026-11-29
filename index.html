@@ -119,10 +119,28 @@ var ESTILOS = [
   { id: "recorte", nome: "Recorte que vai juntando", desc: "Os membros recortados, de pé, mês a mês. Papel firme (180 a 250 g)." },
   { id: "parede", nome: "De parede", desc: "Capa, página do fandom e 12 meses. Couché 150 g ou sulfite 120 g." }
 ];
+// conteúdo dos order bumps (29/11): arquivos no CDN da Wiapy, links em entregaveis/checkout-calendarios-kpop/wiapy/bumps/links-conteudo.json
+var CDN = "https://cdn.cdnwiapy.com.br/convert-hls/";
 var EXTRAS = [
-  { item: "photocards", nome: "Photocards K-pop para Imprimir", img: "img/bump-photocards.jpg" },
-  { item: "agendas", nome: "Agendas K-pop 2027", img: "img/bump-agendas.jpg" },
-  { item: "kit-aulas", nome: "Kit Volta às Aulas K-pop", img: "img/bump-kit-aulas.jpg" }
+  { item: "photocards", nome: "Photocards K-pop para Imprimir", img: "img/bump-photocards.jpg", arquivos: [
+    { nome: "Photocards K-pop (58 folhas)", desc: "Cartões no tamanho oficial 5,5 × 8,5 cm, prontos para imprimir e recortar. PDF grande (430 MB): baixe no Wi-Fi.", img: "img/x-photocards.webp", url: "https://cdn.cdnwiapy.com.br/static/679a7c830606428ba0652d1d/458b567675f826ee22e2_-_kpop-bumps-photocards-kpop-5-5x8-5.pdf", tipo: "PDF" }
+  ] },
+  { item: "agendas", nome: "Agendas K-pop 2027", img: "img/bump-agendas.jpg", arquivos: [
+    { nome: "Agenda Escolar BTS", desc: "Miolo 1 dia por página e 2 dias por página, com as capas.", img: "img/x-agenda-bts.webp", url: CDN + "2480047c04d4710b2d50_-_kpop-bumps-agenda-escolar-bts.zip", tipo: "ZIP · 105 MB" },
+    { nome: "Agenda Stray Kids A5", desc: "Datada e permanente, 1 dia por página, com capa, contracapa e guarda.", img: "img/x-agenda-skz.webp", url: CDN + "35b83de4e93c4d1dca78_-_kpop-bumps-agenda-stray-kids-a5.zip", tipo: "ZIP · 87 MB" },
+    { nome: "Agenda Guerreiras do K-pop · 1 dia por página, datada A5", desc: "Capa, contracapa, guarda e miolo.", img: "img/x-agenda-guerreiras.webp", url: CDN + "a6e9402161f88b0d1c60_-_kpop-bumps-agenda-guerreiras-1dpp-datada-a5.zip", tipo: "ZIP · 120 MB" },
+    { nome: "Agenda Guerreiras do K-pop · 1 dia por página, permanente A5", desc: "Serve para começar em qualquer mês.", img: "img/x-agenda-guerreiras.webp", url: CDN + "89d44039be2d0b77d916_-_kpop-bumps-agenda-guerreiras-1dpp-permanente-a5.zip", tipo: "ZIP · 109 MB" },
+    { nome: "Agenda Guerreiras do K-pop · 2 dias por página, datada A5", desc: "Capa, contracapa, guarda e miolo.", img: "img/x-agenda-guerreiras.webp", url: CDN + "a4823f4d7170d92945d0_-_kpop-bumps-agenda-guerreiras-2dpp-datada-a5.zip", tipo: "ZIP · 115 MB" },
+    { nome: "Agenda Guerreiras do K-pop · 2 dias por página, permanente A5", desc: "Serve para começar em qualquer mês.", img: "img/x-agenda-guerreiras.webp", url: CDN + "3a84e8307f8eaa3b2f67_-_kpop-bumps-agenda-guerreiras-2dpp-permanente-a5.zip", tipo: "ZIP · 109 MB" },
+    { nome: "Agenda Guerreiras do K-pop · quadrada 18 × 18 cm", desc: "1 dia por página, permanente.", img: "img/x-agenda-guerreiras-18.webp", url: CDN + "e9b9dad17944f4e9ff5f_-_kpop-bumps-agenda-guerreiras-18x18.zip", tipo: "ZIP · 116 MB" },
+    { nome: "Planner Guerreiras do K-pop A5", desc: "Planner permanente com meses, divisórias e abas.", img: "img/x-planner-guerreiras.webp", url: CDN + "c0e0cfe6e292beda70cc_-_kpop-bumps-planner-guerreiras-a5.zip", tipo: "ZIP · 111 MB" }
+  ] },
+  { item: "kit-aulas", nome: "Kit Volta às Aulas K-pop", img: "img/bump-kit-aulas.jpg", arquivos: [
+    { nome: "Kit Escolar BTS 2027", desc: "Capas de caderno, etiquetas com nome, marca-páginas, caderno A5 e agenda escolar.", img: "img/x-kit-bts.webp", url: CDN + "e28240ac904faa9fdca9_-_kpop-bumps-kit-escolar-bts.zip", tipo: "ZIP · 116 MB" },
+    { nome: "Kit Volta às Aulas Stray Kids", desc: "Caderno A5 e universitário, capa de brochurão e de caderno de desenho, etiquetas, squeeze e régua.", img: "img/x-kit-skz.webp", url: CDN + "9a2e134c7788e974dbe2_-_kpop-bumps-kit-escolar-stray-kids.zip", tipo: "ZIP · 189 MB" },
+    { nome: "Livros de colorir Guerreiras do K-pop", desc: "Capas e miolos em A5, A6 e 24 × 19 cm. Arquivo grande: baixe no Wi-Fi.", img: "img/x-colorir-guerreiras.webp", url: CDN + "dea526269ee2df843dd7_-_kpop-bumps-guerreiras-livros-de-colorir.zip", tipo: "ZIP · 428 MB" },
+    { nome: "Bloquinho, papéis de carta e adesivos Guerreiras", desc: "Bloquinho A6, papéis de carta, cartela de adesivos e elementos.", img: "img/x-bloquinho-guerreiras.webp", url: CDN + "9e02261b6889a04f0ec1_-_kpop-bumps-guerreiras-bloquinho-papeis-adesivos.zip", tipo: "ZIP · 101 MB" }
+  ] }
 ];
 // e-mails de teste, só em localhost
 var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas"] };
@@ -207,14 +225,29 @@ function render() {
     cardPdf("Como imprimir e montar + cavalete", "O papel certo para cada estilo, o passo a passo e o molde do cavalete da mini polaroid.", "img/como-imprimir.webp", "pdf/como-imprimir-e-cavalete.pdf") +
     '<div class="item"><img src="img/bts-parede.webp" alt="" loading="lazy" style="filter:saturate(.4)"><div class="txt"><h3>Editável "coloque seu bias"</h3><p>Monte o calendário com a foto de quem você quiser.</p><span class="selo">Liberado em breve</span></div></div>' +
     '</div>';
-  h2 += '<div class="sec"><h2>Extras</h2><span>itens adicionais</span></div><div class="lista">';
+  // extras comprados: cada um vira uma seção com os arquivos; os não comprados ficam juntos, com cadeado
+  var naoTem = [];
   EXTRAS.forEach(function (x) {
-    var ok = tem(x.item);
-    h2 += '<div class="item' + (ok ? "" : " bloq") + '"><img src="' + x.img + '" alt="" loading="lazy" style="aspect-ratio:1/1"><div class="txt"><h3>' + esc(x.nome) + '</h3>' +
-      (ok ? '<span class="selo ok">✓ Você comprou</span><p>Estamos finalizando os arquivos. Eles aparecem aqui, nesta mesma área, assim que ficarem prontos.</p>'
-          : '<span class="selo off">🔒 Não incluso na sua compra</span>') + '</div></div>';
+    if (!tem(x.item)) { naoTem.push(x); return; }
+    h2 += '<div class="sec"><h2>' + esc(x.nome) + '</h2><span class="selo ok">✓ Você comprou</span></div><div class="lista">';
+    x.arquivos.forEach(function (a) {
+      h2 += '<div class="item"><img src="' + a.img + '" alt="" loading="lazy"><div class="txt"><h3>' + esc(a.nome) + '</h3><p>' + esc(a.desc) + '</p>' +
+        '<div class="btns"><a class="btn" href="' + a.url + '" target="_blank" rel="noopener" download>Baixar · ' + esc(a.tipo) + '</a></div></div></div>';
+    });
+    h2 += '</div>';
   });
-  h2 += '</div>' + dicaImpressao();
+  if (EXTRAS.length > naoTem.length) {
+    h2 += '<div class="dica" style="margin-top:14px"><b>Arquivos .ZIP:</b> no celular, toque no arquivo baixado e escolha <b>"Extrair"</b> (Android: app Arquivos; iPhone: app Arquivos, toque no .zip). ' +
+      'As capas vêm em <b>com sangria</b> (para gráfica) e <b>sem sangria</b> (para imprimir em casa).</div>';
+  }
+  if (naoTem.length) {
+    h2 += '<div class="sec"><h2>Extras</h2><span>itens adicionais</span></div><div class="lista">';
+    naoTem.forEach(function (x) {
+      h2 += '<div class="item bloq"><img src="' + x.img + '" alt="" loading="lazy" style="aspect-ratio:1/1"><div class="txt"><h3>' + esc(x.nome) + '</h3><span class="selo off">🔒 Não incluso na sua compra</span></div></div>';
+    });
+    h2 += '</div>';
+  }
+  h2 += dicaImpressao();
   c.innerHTML = h2;
   Array.prototype.forEach.call(c.querySelectorAll(".grupo"), function (b) {
     b.onclick = function () { estado.grupo = b.getAttribute("data-g"); location.hash = estado.grupo; render(); window.scrollTo(0, 0); };
