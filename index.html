@@ -17,7 +17,7 @@
 <style>
 /* App de membros do Pack de Calendários K-pop 2027 (v2, 29/11/2026), na linha dos apps das Carteiras e das Guias:
    início com banner e um card por conteúdo, área de cada conteúdo, desbloqueio pelo checkout avulso, suporte,
-   instalação do app e notificações (cupom KPOP30). Login pelo e-mail da compra (função kpop-acesso, Supabase pdsnjmdg). */
+   instalação do app e notificações (cupom de 30% de uso único por e-mail). Login pelo e-mail da compra (função kpop-acesso, Supabase pdsnjmdg). */
 :root{--noite:#0d0817;--tinta:#221735;--tinta2:#5f5178;--lilas:#9b6bff;--lilas2:#c9a7ff;--rosa:#ff4fa3;--creme:#fbf7ff;--borda:#eadfff;--verde:#2fd58e}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--creme);color:var(--tinta);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -186,7 +186,7 @@ form.sup textarea{min-height:120px;resize:vertical}
 var FN = "https://pdsnjmdgvwfomuvbjtiw.supabase.co/functions/v1/";
 var SUPORTE = "suportedigitalht@gmail.com";
 var EDITAVEL = "https://canva.link/rc77aony5xr9ooy"; // modelo bloqueado: a cliente faz uma cópia
-var CUPOM = "KPOP30";
+// cupom de 30% de uso único: cada e-mail recebe o seu código ao ativar as notificações (função kpop-push)
 var CDN = "https://cdn.cdnwiapy.com.br/convert-hls/";
 var GRUPOS = [
   { id: "bts", nome: "BTS", fandom: "ARMY", c1: "#7B3FE4", c2: "#2E1A47" },
@@ -208,7 +208,7 @@ var ESTILOS = [
   { id: "recorte", nome: "Recorte que vai juntando", desc: "Os membros recortados, de pé, mês a mês. Papel firme." },
   { id: "parede", nome: "De parede", desc: "Capa, página do fandom e 12 meses. Couché 150 g ou sulfite 120 g." }
 ];
-// produtos do app: o pack (sempre liberado para quem compra) e os 3 extras (order bump ou checkout avulso com cupom KPOP30)
+// produtos do app: o pack (sempre liberado para quem compra) e os 3 extras (order bump ou checkout avulso com cupom de 30% de uso único)
 var PRODUTOS = [
   { item: "calendarios", nome: "Calendários K-pop 2027", capa: "img/bts-chibi.webp", sub: "50 calendários + bônus" },
   { item: "photocards", nome: "Photocards K-pop", capa: "img/bump-photocards.jpg", sub: "58 folhas para imprimir", preco: 12.90, checkout: "https://pay.wiapy.com/NhAF-SmLFe",
@@ -377,7 +377,7 @@ function telaProduto(p) {
     h += '<div class="bloqueio" style="margin-top:14px"><img src="' + p.capa + '" alt=""><div class="txt"><span class="selo off">🔒 Ainda não está na sua conta</span>' +
       '<h2 class="dela">' + esc(p.nome) + '</h2><ul>' + p.vantagens.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul>' +
       '<div class="preco">Pagamento único: <b>' + reais(p.preco) + '</b>' + (cupom ? ' · com o cupom fica <b style="color:var(--rosa)">' + reais(p.preco * 0.7) + '</b>' : "") + '</div>' +
-      (cupom ? '<div class="cupom"><div><small style="color:var(--tinta2);font-weight:700">Seu cupom de 30% OFF</small><br><code>' + CUPOM + '</code></div><button class="btn claro" data-copiar="' + CUPOM + '">Copiar</button></div>'
+      (cupom ? '<div class="cupom"><div><small style="color:var(--tinta2);font-weight:700">Seu cupom de 30% OFF (uso único)</small><br><code>' + meuCupom() + '</code></div><button class="btn claro" data-copiar="' + meuCupom() + '">Copiar</button></div>'
              : '<div class="dica">🔔 <b>Ative as notificações</b> e ganhe um cupom de <b>30% OFF</b> para desbloquear. <a href="#app" style="font-weight:800;color:var(--lilas)">Ativar agora</a></div>') +
       '<a class="btn cheio" href="' + p.checkout + '" target="_blank" rel="noopener">Desbloquear agora</a>' +
       '<p style="font-size:.78rem;color:var(--tinta2)">Use o mesmo e-mail (<b>' + esc(estado.email) + '</b>) na compra: o conteúdo aparece aqui sozinho em até 2 minutos.</p></div></div>';
@@ -438,7 +438,8 @@ function carregarChamados() {
 
 /* ---------- app e notificações ---------- */
 var PUSH_OK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-function cupomLiberado() { try { return localStorage.getItem("kp_cupom") === CUPOM; } catch (e) { return false; } }
+function meuCupom() { try { var c = localStorage.getItem("kp_cupom") || ""; return /^KP30[A-Z0-9]{6}$/.test(c) ? c : ""; } catch (e) { return ""; } }
+function cupomLiberado() { return !!meuCupom(); }
 function telaApp() {
   var h = voltar("inicio", "Início") + '<div class="cab"><span class="bolinha"></span><div><h2 class="dela">Aplicativo</h2><small>instale e ative as notificações</small></div></div>';
   h += '<div class="sec"><h2 class="dela">Baixar o app</h2></div>';
@@ -449,8 +450,8 @@ function telaApp() {
   h += '<div class="sec"><h2 class="dela">Notificações</h2></div>';
   if (cupomLiberado()) {
     h += '<div class="item"><div class="txt"><span class="selo">🔔 Notificações ativas</span><h3>Seu cupom de 30% OFF na próxima compra</h3>' +
-      '<div class="cupom"><code>' + CUPOM + '</code><button class="btn claro" data-copiar="' + CUPOM + '">Copiar</button></div>' +
-      '<p>Use no checkout de qualquer extra bloqueado (Photocards, Agendas ou Kit Volta às Aulas).</p></div></div>';
+      '<div class="cupom"><code>' + meuCupom() + '</code><button class="btn claro" data-copiar="' + meuCupom() + '">Copiar</button></div>' +
+      '<p>Vale <b>uma vez</b>, no checkout de um dos extras bloqueados (Photocards, Agendas ou Kit Volta às Aulas). O código é só seu.</p></div></div>';
   } else if (!PUSH_OK) {
     h += '<div class="dica">' + (IOS ? "No iPhone, as notificações funcionam com o <b>app instalado</b>: siga os passos acima, abra pelo ícone e volte aqui." : "Seu navegador não aceita notificações. Tente pelo Chrome.") + '</div>';
   } else {
@@ -519,8 +520,8 @@ function ativarNotificacoes(fim) {
     }).then(function (sub) {
       return post("kpop-push", { acao: "inscrever", email: estado.email, sub: sub.toJSON() });
     }).then(function (r) {
-      if (!r || !r.ok) throw new Error("inscricao");
-      try { localStorage.setItem("kp_cupom", r.cupom || CUPOM); } catch (e) {}
+      if (!r || !r.ok || !r.cupom) throw new Error("inscricao");
+      try { localStorage.setItem("kp_cupom", r.cupom); } catch (e) {}
       fim(true);
     });
   }).catch(function () { fim(false, "Não deu para ativar agora. Tente de novo em instantes."); });
@@ -537,10 +538,10 @@ function oferecerNotificacoes() {
     ativarNotificacoes(function (ok, msg) {
       if (!ok) { var e = $("m-erro"); e.innerHTML = msg; e.style.display = "block"; return; }
       abrirModal('<div style="font-size:2.4rem">🎉</div><h1 class="dela" style="font-size:1.3rem;margin:8px 0">Seu cupom chegou!</h1>' +
-        '<p>Use na sua próxima compra e ganhe <b>30% OFF</b>. Guarde este código:</p>' +
-        '<div class="cupom" style="margin-top:14px"><code>' + CUPOM + '</code><button class="btn claro" id="m-copiar">Copiar</button></div>' +
+        '<p>Use na sua próxima compra e ganhe <b>30% OFF</b>. O código é só seu e vale <b>uma vez</b>. Guarde:</p>' +
+        '<div class="cupom" style="margin-top:14px"><code>' + meuCupom() + '</code><button class="btn claro" id="m-copiar">Copiar</button></div>' +
         '<p style="font-size:.8rem;margin-top:10px">Ele também fica salvo na aba <b>App</b>.</p><button class="btn cheio" style="margin-top:14px" id="m-ok">Fechar</button>');
-      $("m-copiar").onclick = function () { copiar(CUPOM, $("m-copiar")); };
+      $("m-copiar").onclick = function () { copiar(meuCupom(), $("m-copiar")); };
       $("m-ok").onclick = function () { fecharModal(); render(); };
     });
   };

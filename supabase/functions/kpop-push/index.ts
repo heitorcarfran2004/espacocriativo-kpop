@@ -1,6 +1,6 @@
 // Notificações (web push) do app de membros K-pop (29/11/2026).
 //   POST {"acao":"chave"}                               -> {publica} (applicationServerKey, base64url)
-//   POST {"acao":"inscrever","email","sub":{endpoint,keys:{p256dh,auth}}} -> {ok, cupom}
+//   POST {"acao":"inscrever","email","sub":{endpoint,keys:{p256dh,auth}}} -> {ok, cupom} (cupom de 30% de uso único, um por e-mail: kpop_cupom_para)
 //   POST {"acao":"cancelar","endpoint"}                 -> {ok}
 //   POST {"acao":"disparar","token"}                    -> promoção do dia para cada inscrito (pg_cron, 2x por dia)
 //   POST {"acao":"teste","token","endpoint"?}           -> manda uma notificação de teste
@@ -16,21 +16,20 @@ const CORS = {
 };
 const resp = (b: unknown, s = 200) => Response.json(b, { status: s, headers: CORS });
 const APP = "https://espacocriativo-kpop.vercel.app/";
-const CUPOM = "KPOP30";
 
 // promoções dos itens que a pessoa ainda não tem (o app abre na área do item, com o botão de desbloquear)
 const PROMOS: Record<string, { title: string; body: string }[]> = {
   photocards: [
-    { title: "📸 Photocards com 30% OFF", body: "Seu bias em photocard no tamanho oficial. Use o cupom KPOP30 e desbloqueie hoje." },
-    { title: "💜 Coleção de photocards liberada", body: "58 folhas prontas para imprimir e montar o seu binder. Cupom KPOP30: 30% OFF." },
+    { title: "📸 Photocards com 30% OFF", body: "Seu bias em photocard no tamanho oficial. Use o seu cupom de 30% (aba App) e desbloqueie hoje." },
+    { title: "💜 Coleção de photocards liberada", body: "58 folhas prontas para imprimir e montar o seu binder. Seu cupom de 30% está na aba App." },
   ],
   agendas: [
-    { title: "📒 Agendas K-pop 2027 com 30% OFF", body: "Agenda do BTS, Stray Kids e Guerreiras do K-pop para imprimir. Cupom KPOP30." },
-    { title: "🗓️ Organize 2027 com o seu grupo", body: "Agendas e planner prontos para imprimir. Use o cupom KPOP30 e pague 30% menos." },
+    { title: "📒 Agendas K-pop 2027 com 30% OFF", body: "Agenda do BTS, Stray Kids e Guerreiras do K-pop para imprimir. Seu cupom de 30% está na aba App." },
+    { title: "🗓️ Organize 2027 com o seu grupo", body: "Agendas e planner prontos para imprimir. Use o seu cupom e pague 30% menos." },
   ],
   "kit-aulas": [
-    { title: "🎒 Volta às aulas com o seu bias", body: "Capas de caderno, etiquetas e marca-páginas K-pop. Cupom KPOP30: 30% OFF." },
-    { title: "✏️ Kit escolar K-pop com 30% OFF", body: "Deixe o material da escola com a cara do seu grupo. Use o cupom KPOP30." },
+    { title: "🎒 Volta às aulas com o seu bias", body: "Capas de caderno, etiquetas e marca-páginas K-pop. Seu cupom de 30% está na aba App." },
+    { title: "✏️ Kit escolar K-pop com 30% OFF", body: "Deixe o material da escola com a cara do seu grupo. Use o seu cupom de 30% (aba App)." },
   ],
 };
 
@@ -82,7 +81,14 @@ Deno.serve(async (req) => {
     if (!s.endpoint || !s.keys?.p256dh || !s.keys?.auth || !/^https:\/\//.test(s.endpoint)) return resp({ erro: "inscricao invalida" }, 400);
     const email = String(c.email || "").trim().toLowerCase() || null;
     const { error } = await db.from("kpop_push").upsert({ endpoint: s.endpoint, email, p256dh: s.keys.p256dh, auth: s.keys.auth, ativo: true });
-    return error ? resp({ erro: "falha" }, 500) : resp({ ok: true, cupom: CUPOM });
+    if (error) return resp({ erro: "falha" }, 500);
+    // cupom de uso único: só para quem comprou (o e-mail do login); o mesmo e-mail recebe sempre o mesmo código
+    let cupom: string | null = null;
+    if (email) {
+      const { data: compra } = await db.from("kpop_compras").select("item").eq("email", email).eq("status", "paid").limit(1);
+      if (compra && compra.length) { const { data } = await db.rpc("kpop_cupom_para", { p_email: email }); cupom = (data as string) || null; }
+    }
+    return resp({ ok: true, cupom });
   }
 
   if (c.acao === "cancelar") {
