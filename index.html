@@ -120,6 +120,32 @@ form.sup textarea{min-height:120px;resize:vertical}
 .nav button{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:800;color:var(--tinta2);padding:4px 12px;border-radius:12px}
 .nav button i{font-style:normal;font-size:1.25rem}
 .nav button.ativo{color:var(--lilas);background:#f4eeff}
+/* janela que sobe do rodapé (Baixar o app) */
+.fundo-folha{position:fixed;inset:0;z-index:60;background:rgba(13,8,23,0);transition:background .25s}
+.fundo-folha.aberta{background:rgba(13,8,23,.65)}
+.folha{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px 22px;padding-bottom:max(22px,env(safe-area-inset-bottom));text-align:center;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto;box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+.fundo-folha.aberta .folha{transform:translateY(0)}
+.folha-alca{width:44px;height:5px;border-radius:9px;background:#ddd2ef;margin:0 auto 14px}
+.passos-ios{display:flex;flex-direction:column;gap:12px;margin:14px 0 16px;text-align:left}
+.passo-ios{display:flex;gap:10px;align-items:flex-start}
+.passo-ios>b{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--lilas),var(--rosa));font-size:.85rem}
+.passo-ios>div{flex:1}
+.passo-ios p{font-size:.84rem;color:var(--tinta2);margin-top:6px;line-height:1.45}
+.passo-ios svg{vertical-align:middle}
+.ios-tela{background:#f2f2f7;border-radius:14px;overflow:hidden;border:1px solid #e3e0ea;font-family:-apple-system,system-ui,sans-serif;font-size:.78rem;color:#111}
+.ios-url{background:#e4e4ea;margin:8px;border-radius:9px;padding:6px 10px;text-align:center;color:#333}
+.ios-pagina{height:46px;margin:0 8px;border-radius:8px;background:linear-gradient(90deg,#efe6ff,#ffe3f1)}
+.ios-barra{display:flex;justify-content:space-around;align-items:center;padding:8px 6px;color:#0a84ff;font-size:1rem}
+.ios-menu{margin:8px;background:#fff;border-radius:12px;overflow:hidden}
+.ios-op{padding:9px 12px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.ios-op:last-child{border-bottom:0}
+.ios-topo{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;background:#fff;border-bottom:1px solid #eee}
+.ios-topo b{font-size:.74rem}
+.ios-icone{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ios-icone img{width:44px;height:44px;border-radius:11px}
+.alvo{position:relative;border-radius:9px;box-shadow:0 0 0 3px var(--rosa);background:rgba(255,79,163,.12);animation:pulsar 1.4s ease-in-out infinite}
+@keyframes pulsar{50%{box-shadow:0 0 0 6px rgba(255,79,163,.35)}}
+.ios-barra .alvo{padding:2px 5px}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(13,8,23,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 @media(min-width:600px){.modal{align-items:center}}
 .modal .caixa{position:relative}
@@ -154,6 +180,7 @@ form.sup textarea{min-height:120px;resize:vertical}
 </div>
 
 <div class="modal oculto" id="modal"><div class="caixa" id="modal-caixa"></div></div>
+<div class="fundo-folha oculto" id="fundo-folha"><div class="folha" id="folha"></div></div>
 
 <script>
 var FN = "https://pdsnjmdgvwfomuvbjtiw.supabase.co/functions/v1/";
@@ -212,7 +239,8 @@ var PRODUTOS = [
 var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas"] };
 var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 var NO_APP = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+// iPad novo se apresenta como Mac: conta como iOS se tiver toque
+var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 var estado = { email: "", nome: "", itens: [] };
 var pedidoInstalar = null;
@@ -415,10 +443,9 @@ function telaApp() {
   var h = voltar("inicio", "Início") + '<div class="cab"><span class="bolinha"></span><div><h2 class="dela">Aplicativo</h2><small>instale e ative as notificações</small></div></div>';
   h += '<div class="sec"><h2 class="dela">Baixar o app</h2></div>';
   if (NO_APP) h += '<div class="dica">✅ Você já está usando o app. Ele fica na tela inicial do seu celular.</div>';
-  else h += '<div class="item"><div class="txt"><h3>📲 Calendários K-pop 2027 na tela inicial</h3><p>Abre direto nos seus conteúdos, sem precisar procurar o e-mail.</p>' +
-    '<button class="btn" id="btn-instalar">Baixar o app</button>' +
-    '<ol class="passos ' + (IOS ? "" : "oculto") + '" id="passos-ios"><li>No <b>Safari</b>, toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto!</li></ol>' +
-    '<ol class="passos oculto" id="passos-android"><li>Toque nos <b>3 pontinhos</b> do navegador (canto de cima).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. Pronto!</li></ol></div></div>';
+  else h += '<div class="item"><div class="txt"><h3>📲 Calendários K-pop 2027 na tela inicial</h3><p>Abre direto nos seus conteúdos, sem precisar procurar o e-mail.' +
+    (IOS ? " No iPhone leva 3 toques: a gente mostra o caminho." : "") + '</p>' +
+    '<button class="btn" id="btn-instalar">' + (IOS ? "Ver como instalar no iPhone" : "Baixar o app") + '</button></div></div>';
   h += '<div class="sec"><h2 class="dela">Notificações</h2></div>';
   if (cupomLiberado()) {
     h += '<div class="item"><div class="txt"><span class="selo">🔔 Notificações ativas</span><h3>Seu cupom de 30% OFF na próxima compra</h3>' +
@@ -436,18 +463,51 @@ function ligarApp() {
   var bi = $("btn-instalar"); if (bi) bi.onclick = instalar;
   var bn = $("btn-notif"); if (bn) bn.onclick = function () { ativarNotificacoes(function (ok, msg) { if (ok) render(); else { var e = $("notif-erro"); e.innerHTML = msg; e.style.display = "block"; } }); };
 }
+// Baixar o app: no Android instala direto (pedido nativo do Chrome); no iPhone abre a janela do rodapé com o passo a passo
+// ilustrado (o iOS não deixa instalar por botão: é pelo Compartilhar do Safari).
 function instalar() {
-  if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar.userChoice.then(function () { pedidoInstalar = null; }); return; }
-  if ($("tela-app").classList.contains("oculto")) { modalInstalar(); return; }
-  var p = $(IOS ? "passos-ios" : "passos-android"); if (p) p.classList.remove("oculto");
+  if (NO_APP) { abrirFolha(folhaPronto()); return; }
+  if (!IOS && pedidoInstalar) {
+    pedidoInstalar.prompt();
+    pedidoInstalar.userChoice.then(function (r) { pedidoInstalar = null; if (r && r.outcome === "accepted") abrirFolha(folhaPronto()); });
+    return;
+  }
+  abrirFolha(IOS ? folhaIOS() : folhaAndroid());
 }
-function modalInstalar() {
-  abrirModal('<span class="kicker">Baixar o app</span><h1 class="dela" style="font-size:1.25rem;margin:12px 0">K-pop 2027 na tela inicial</h1>' +
-    (IOS ? '<ol class="passos" style="text-align:left"><li>No <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta).</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>'
-         : '<ol class="passos" style="text-align:left"><li>Toque nos <b>3 pontinhos</b> do navegador.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme.</li></ol>') +
-    '<button class="btn cheio" style="margin-top:16px" id="m-ok">Entendi</button>');
-  $("m-ok").onclick = fecharModal;
+var ICONE_COMPARTILHAR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+function telaIOS(n) {
+  // ilustrações próprias (SVG/HTML) das 3 telas do Safari
+  if (n === 1) return '<div class="ios-tela"><div class="ios-url">🔒 espacocriativo-kpop.vercel.app</div><div class="ios-pagina"></div>' +
+    '<div class="ios-barra"><span>‹</span><span>›</span><span class="alvo">' + ICONE_COMPARTILHAR + '</span><span>📖</span><span>⧉</span></div></div>';
+  if (n === 2) return '<div class="ios-tela"><div class="ios-menu"><div class="ios-op">Copiar</div><div class="ios-op">Adicionar aos Favoritos</div>' +
+    '<div class="ios-op alvo">Adicionar à Tela de Início <span>⊞</span></div><div class="ios-op">Buscar na Página</div></div></div>';
+  return '<div class="ios-tela"><div class="ios-topo"><span style="color:#0a84ff">Cancelar</span><b>Adicionar à Tela de Início</b><span class="alvo" style="color:#0a84ff;font-weight:800">Adicionar</span></div>' +
+    '<div class="ios-icone"><img src="/icones/icone-180.png" alt=""><span>K-pop 2027</span></div></div>';
 }
+function folhaIOS() {
+  return '<div class="folha-alca"></div><span class="kicker">Instalar no iPhone</span><h2 class="dela" style="font-size:1.15rem;margin:10px 0 4px">3 toques e pronto</h2>' +
+    '<p style="font-size:.82rem;color:var(--tinta2)">Faça pelo <b>Safari</b> (o navegador da bússola azul).</p>' +
+    '<div class="passos-ios">' +
+    '<div class="passo-ios"><b>1</b><div>' + telaIOS(1) + '<p>Toque em <b>Compartilhar</b> ' + ICONE_COMPARTILHAR + ' na barra de baixo.</p></div></div>' +
+    '<div class="passo-ios"><b>2</b><div>' + telaIOS(2) + '<p>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</p></div></div>' +
+    '<div class="passo-ios"><b>3</b><div>' + telaIOS(3) + '<p>Toque em <b>Adicionar</b>. O ícone aparece na sua tela inicial.</p></div></div></div>' +
+    '<button class="btn cheio" id="folha-ok">Entendi, vou fazer</button>';
+}
+function folhaAndroid() {
+  return '<div class="folha-alca"></div><span class="kicker">Instalar no Android</span><h2 class="dela" style="font-size:1.15rem;margin:10px 0 8px">Quase lá</h2>' +
+    '<ol class="passos" style="text-align:left"><li>Toque nos <b>3 pontinhos ⋮</b> do Chrome, no canto de cima.</li><li>Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</li><li>Confirme em <b>Instalar</b>. Pronto!</li></ol>' +
+    '<button class="btn cheio" style="margin-top:14px" id="folha-ok">Entendi</button>';
+}
+function folhaPronto() {
+  return '<div class="folha-alca"></div><div style="font-size:2.2rem">✅</div><h2 class="dela" style="font-size:1.15rem;margin:8px 0">App instalado!</h2>' +
+    '<p style="font-size:.88rem;color:var(--tinta2)">Abra pelo ícone <b>K-pop 2027</b> na sua tela inicial.</p><button class="btn cheio" style="margin-top:14px" id="folha-ok">Fechar</button>';
+}
+function abrirFolha(html) {
+  $("folha").innerHTML = html; $("fundo-folha").classList.remove("oculto");
+  requestAnimationFrame(function () { $("fundo-folha").classList.add("aberta"); });
+  var ok = $("folha-ok"); if (ok) ok.onclick = fecharFolha;
+}
+function fecharFolha() { $("fundo-folha").classList.remove("aberta"); setTimeout(function () { $("fundo-folha").classList.add("oculto"); }, 260); }
 function b64(chave) { var p = "=".repeat((4 - chave.length % 4) % 4), s = atob((chave + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
 function ativarNotificacoes(fim) {
   if (!PUSH_OK) { fim(false, "Seu aparelho não aceita notificações por aqui."); return; }
@@ -488,6 +548,7 @@ function oferecerNotificacoes() {
 function abrirModal(html) { $("modal-caixa").innerHTML = html; $("modal").classList.remove("oculto"); }
 function fecharModal() { $("modal").classList.add("oculto"); }
 $("modal").onclick = function (e) { if (e.target === $("modal")) fecharModal(); };
+$("fundo-folha").onclick = function (e) { if (e.target === $("fundo-folha")) fecharFolha(); };
 function copiar(txt, botao) {
   var ok = function () { if (botao) { var t = botao.textContent; botao.textContent = "Copiado ✓"; setTimeout(function () { botao.textContent = t; }, 1800); } };
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
