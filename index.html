@@ -99,6 +99,8 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
 <script>
 var API = "https://pdsnjmdgvwfomuvbjtiw.supabase.co/functions/v1/kpop-acesso";
 var SUPORTE = "suportedigitalht@gmail.com";
+// modelo do Canva bloqueado para edição: a cliente faz uma cópia (29/11)
+var EDITAVEL = "https://canva.link/rc77aony5xr9ooy";
 var GRUPOS = [
   { id: "bts", nome: "BTS", fandom: "ARMY", c1: "#7B3FE4", c2: "#2E1A47" },
   { id: "stray-kids", nome: "Stray Kids", fandom: "STAY", c1: "#E4002B", c2: "#111111" },
@@ -223,7 +225,15 @@ function render() {
   h2 += '<div class="sec"><h2>Bônus</h2><span>incluso no pack</span></div><div class="grupos">' + cardGrupo(BONUS_GRUPO) + '</div>';
   h2 += '<div class="sec"><h2>Para imprimir e montar</h2></div><div class="lista">' +
     cardPdf("Como imprimir e montar + cavalete", "O papel certo para cada estilo, o passo a passo e o molde do cavalete da mini polaroid.", "img/como-imprimir.webp", "pdf/como-imprimir-e-cavalete.pdf") +
-    '<div class="item"><img src="img/bts-parede.webp" alt="" loading="lazy" style="filter:saturate(.4)"><div class="txt"><h3>Editável "coloque seu bias"</h3><p>Monte o calendário com a foto de quem você quiser.</p><span class="selo">Liberado em breve</span></div></div>' +
+    '<div class="item"><img src="img/bts-parede.webp" alt="" loading="lazy"><div class="txt"><h3>Editável "coloque seu bias"</h3><p>Monte o calendário com a foto de quem você quiser, no Canva (grátis).</p>' +
+    '<div class="btns"><a class="btn" href="' + EDITAVEL + '" target="_blank" rel="noopener">Abrir no Canva</a></div>' +
+    '<button class="btn sec2" type="button" id="ver-passos" style="flex:none">Como editar ▾</button>' +
+    '<ol id="passos" class="oculto" style="font-size:.8rem;color:var(--tinta2);line-height:1.5;padding-left:18px">' +
+    '<li>Toque em <b>Abrir no Canva</b> e entre com a sua conta (é grátis).</li>' +
+    '<li>O modelo abre <b>só para ver</b>. Vá em <b>Arquivo → Fazer uma cópia</b> (no app: toque nos 3 pontinhos → <b>Fazer uma cópia</b>).</li>' +
+    '<li>Na <b>sua cópia</b>, envie a foto do seu bias e arraste em cima do espaço com coração.</li>' +
+    '<li>Baixe em <b>PDF para impressão</b> e imprima em tamanho real.</li></ol>' +
+    '</div></div>' +
     '</div>';
   // extras comprados: cada um vira uma seção com os arquivos; os não comprados ficam juntos, com cadeado
   var naoTem = [];
@@ -249,6 +259,7 @@ function render() {
   }
   h2 += dicaImpressao();
   c.innerHTML = h2;
+  var vp = $("ver-passos"); if (vp) vp.onclick = function () { $("passos").classList.toggle("oculto"); };
   Array.prototype.forEach.call(c.querySelectorAll(".grupo"), function (b) {
     b.onclick = function () { estado.grupo = b.getAttribute("data-g"); location.hash = estado.grupo; render(); window.scrollTo(0, 0); };
   });

@@ -7,4 +7,4 @@ Itens: `calendarios` (pack + bônus), `photocards`, `agendas`, `kit-aulas` (orde
 - `pdf/<grupo>-<estilo>.pdf`: os 55 PDFs (10 grupos + Guerreiras × 5 estilos) + `como-imprimir-e-cavalete.pdf`.
 - `img/`: miniaturas da 1ª página (pdftoppm 45 dpi → webp 360 px) e capas dos bumps.
 - Login de teste só em localhost: `teste@kpop.com` (só o pack) e `tudo@kpop.com` (pack + 3 extras).
-- Deploy: `npx vercel deploy --prod --yes --scope heitors-projects-19283164` dentro da pasta.
+- Deploy: push na main do repo heitorcarfran2004/espacocriativo-kpop (a Vercel publica em https://espacocriativo-kpop.vercel.app).
