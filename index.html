@@ -5,66 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0817">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K-pop 2027">
 <title>Calendários K-pop 2027 · Área de acesso</title>
 <link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icones/icone-180.png">
+<link rel="icon" href="/icones/icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* App de membros do Pack de Calendários K-pop 2027 (29/11/2026).
-   Login pelo e-mail da compra: a função kpop-acesso (Supabase pdsnjmdg) devolve o que o e-mail comprou,
-   gravado pelo webhook da Wiapy (kpop-webhook). Itens: calendarios, photocards, agendas, kit-aulas. */
+/* App de membros do Pack de Calendários K-pop 2027 (v2, 29/11/2026), na linha dos apps das Carteiras e das Guias:
+   início com banner e um card por conteúdo, área de cada conteúdo, desbloqueio pelo checkout avulso, suporte,
+   instalação do app e notificações (cupom KPOP30). Login pelo e-mail da compra (função kpop-acesso, Supabase pdsnjmdg). */
 :root{--noite:#0d0817;--tinta:#221735;--tinta2:#5f5178;--lilas:#9b6bff;--lilas2:#c9a7ff;--rosa:#ff4fa3;--creme:#fbf7ff;--borda:#eadfff;--verde:#2fd58e}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--creme);color:var(--tinta);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit}
+button,input,textarea{font:inherit}
 a{color:inherit}
-.topo{position:relative;overflow:hidden;color:#fff;padding:22px 18px 30px;border-radius:0 0 28px 28px;background:radial-gradient(55% 60% at 10% 0%,rgba(155,107,255,.45) 0%,transparent 70%),radial-gradient(45% 60% at 100% 30%,rgba(255,79,163,.32) 0%,transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/18px 18px,var(--noite)}
-.topo .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:980px;margin:0 auto}
-.marca{font-family:"Dela Gothic One",sans-serif;font-size:1.05rem;letter-spacing:.01em;line-height:1.1}
-.marca em{font-style:normal;background:linear-gradient(90deg,#ff8cc6,var(--lilas2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sair{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer}
-.ola{max-width:980px;margin:18px auto 0}
-.ola h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(1.4rem,6vw,2.1rem);line-height:1.1;text-transform:uppercase}
-.ola p{color:#d9cdef;margin-top:6px;font-size:.95rem}
-main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
-.sec{margin:26px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.sec h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em}
-.sec span{font-size:.8rem;color:var(--tinta2);font-weight:600}
+.oculto{display:none!important}
+.dela{font-family:"Dela Gothic One",sans-serif;font-weight:400;text-transform:uppercase}
+.grad{background:linear-gradient(90deg,#ff8cc6,var(--lilas2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px;color:#fff;background:linear-gradient(90deg,var(--lilas),var(--rosa))}
-.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.grupo{position:relative;border:0;cursor:pointer;text-align:left;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(34,23,53,.10);transition:transform .15s}
-.grupo:active{transform:scale(.97)}
-.grupo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#eee}
-.grupo .nome{display:block;padding:10px 12px 12px;border-top:5px solid var(--c1)}
-.grupo b{display:block;font-weight:800;font-size:.98rem}
-.grupo small{color:var(--tinta2);font-weight:600;font-size:.76rem}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(34,23,53,.10);display:flex;flex-direction:column}
-.item img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#f1ecfa}
-.item.land img{aspect-ratio:4/3}
-.item .txt{padding:11px 12px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
-.item h3{font-size:.95rem;font-weight:800;line-height:1.25}
-.item p{font-size:.8rem;color:var(--tinta2);line-height:1.4}
-.btns{display:flex;gap:6px;margin-top:auto}
-.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border:0;cursor:pointer;border-radius:12px;padding:10px 8px;font-weight:800;font-size:.82rem;color:#fff;background:linear-gradient(90deg,var(--lilas),var(--rosa));box-shadow:0 6px 14px rgba(255,79,163,.25)}
-.btn.sec2{background:#f1ecfa;color:var(--tinta);box-shadow:none}
-.selo{display:inline-block;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:99px;background:#fff3d6;color:#8a5a00;align-self:flex-start}
-.selo.ok{background:#dcfbe9;color:#0d7a46}
-.selo.off{background:#eee;color:#666}
-.bloq img{filter:grayscale(.6) opacity(.6)}
-.voltar{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--borda);border-radius:99px;padding:8px 14px;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--tinta)}
-.cab-grupo{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
-.cab-grupo .bolinha{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));flex:0 0 42px}
-.cab-grupo h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.5rem;text-transform:uppercase;line-height:1}
-.cab-grupo small{color:var(--tinta2);font-weight:700}
-.dica{background:#fff;border:1.5px solid var(--borda);border-radius:18px;padding:14px 16px;font-size:.9rem;line-height:1.5;color:var(--tinta2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;cursor:pointer;border-radius:13px;padding:11px 14px;font-weight:800;font-size:.86rem;color:#fff;background:linear-gradient(90deg,var(--lilas),var(--rosa));box-shadow:0 6px 16px rgba(255,79,163,.25)}
+.btn.claro{background:#f1ecfa;color:var(--tinta);box-shadow:none}
+.btn.branco{background:#fff;color:var(--tinta);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.btn.verde{background:linear-gradient(90deg,#1fbf7a,#2fd58e);box-shadow:0 6px 16px rgba(47,213,142,.3)}
+.btn.cheio{width:100%}
+.selo{display:inline-block;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:99px;background:#dcfbe9;color:#0d7a46}
+.selo.off{background:#2a2036;color:#fff}
+.dica{background:#fff;border:1.5px solid var(--borda);border-radius:18px;padding:14px 16px;font-size:.88rem;line-height:1.55;color:var(--tinta2)}
 .dica b{color:var(--tinta)}
-.suporte{margin-top:30px;text-align:center;font-size:.88rem;color:var(--tinta2)}
-.suporte a{font-weight:800;color:var(--lilas)}
+
 /* login */
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(55% 40% at 10% 8%,rgba(155,107,255,.45) 0%,transparent 70%),radial-gradient(45% 35% at 95% 35%,rgba(255,79,163,.3) 0%,transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/18px 18px,var(--noite)}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(55% 40% at 10% 8%,rgba(155,107,255,.45) 0%,transparent 70%),radial-gradient(45% 35% at 95% 35%,rgba(255,79,163,.3) 0%,transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/18px 18px,var(--noite)}
 .caixa{width:100%;max-width:400px;background:#fff;border-radius:26px;padding:28px 22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:center}
-.caixa h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.5rem;line-height:1.1;text-transform:uppercase;margin:12px 0 6px}
+.caixa h1{font-size:1.5rem;line-height:1.1;margin:12px 0 6px}
 .caixa h1 em{font-style:normal;background:linear-gradient(90deg,var(--rosa),var(--lilas));-webkit-background-clip:text;background-clip:text;color:transparent}
 .caixa p{color:var(--tinta2);font-size:.92rem;line-height:1.5}
 .caixa input{width:100%;margin-top:18px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--borda);font-size:1rem;outline:none}
@@ -72,16 +48,94 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
 .caixa .btn{width:100%;margin-top:12px;padding:14px;font-size:1rem}
 .erro{margin-top:12px;font-size:.86rem;color:#b3123f;line-height:1.45;display:none;text-align:left;background:#fff0f4;border-radius:12px;padding:10px 12px}
 .carregando{opacity:.6;pointer-events:none}
-.oculto{display:none!important}
+.baixar-topo{width:100%;max-width:400px}
+
+/* app */
+.topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:rgba(13,8,23,.92);backdrop-filter:blur(10px);color:#fff}
+.topo .marca{font-size:.95rem}
+.topo button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:16px 16px 110px}
+.hero{position:relative;overflow:hidden;border-radius:26px;color:#fff;padding:22px 18px 20px;min-height:250px;background:radial-gradient(55% 60% at 10% 0%,rgba(155,107,255,.55) 0%,transparent 70%),radial-gradient(45% 60% at 100% 40%,rgba(255,79,163,.4) 0%,transparent 70%),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.6px) 0 0/18px 18px,var(--noite)}
+.hero .txt{position:relative;z-index:2;max-width:58%}
+.hero h1{font-size:clamp(1.25rem,5.6vw,2rem);line-height:1.08;margin:10px 0 8px}
+.hero p{font-size:.86rem;color:#d9cdef;line-height:1.45;margin-bottom:14px}
+.mosaico{position:absolute;right:-14px;top:14px;bottom:10px;width:50%;z-index:1}
+.mosaico img{position:absolute;width:52%;border-radius:8px;box-shadow:0 12px 26px rgba(0,0,0,.45);background:#fff}
+.mosaico .m1{right:42%;top:4%;transform:rotate(-8deg)}
+.mosaico .m2{right:6%;top:0;transform:rotate(6deg)}
+.mosaico .m3{right:30%;top:38%;transform:rotate(3deg);z-index:2}
+.sec{margin:24px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font-size:1.1rem}
+.sec span{font-size:.78rem;color:var(--tinta2);font-weight:600}
+.produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.produtos{grid-template-columns:repeat(4,1fr)}}
+.prod{position:relative;border:0;padding:0;text-align:left;cursor:pointer;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(34,23,53,.10);display:flex;flex-direction:column}
+.prod img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;background:#f1ecfa}
+.prod .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod b{font-size:.92rem;line-height:1.25}
+.prod .acao{margin-top:auto;font-size:.78rem;font-weight:800;color:var(--lilas)}
+.prod.bloq img{filter:grayscale(.55) brightness(.8)}
+.prod .cadeado{position:absolute;top:10px;right:10px;background:rgba(13,8,23,.85);color:#fff;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:800}
+.atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.atalho{border:0;cursor:pointer;background:#fff;border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 6px 18px rgba(34,23,53,.08);font-weight:800;font-size:.8rem;color:var(--tinta);display:flex;flex-direction:column;align-items:center;gap:6px}
+.atalho i{font-style:normal;font-size:1.5rem}
+.voltar{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--borda);border-radius:99px;padding:8px 14px;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--tinta)}
+.cab{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.cab .bolinha{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--c1,#9b6bff),var(--c2,#ff4fa3));flex:0 0 44px}
+.cab h2{font-size:1.35rem;line-height:1.05}
+.cab small{color:var(--tinta2);font-weight:700}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grupo{border:0;cursor:pointer;text-align:left;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(34,23,53,.10);padding:0}
+.grupo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#eee}
+.grupo .nome{display:block;padding:10px 12px 12px;border-top:5px solid var(--c1)}
+.grupo b{display:block;font-weight:800;font-size:.96rem}
+.grupo small{color:var(--tinta2);font-weight:600;font-size:.75rem}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(34,23,53,.10);display:flex;flex-direction:column}
+.item img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#f1ecfa}
+.item .txt{padding:11px 12px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{font-size:.92rem;font-weight:800;line-height:1.25}
+.item p{font-size:.79rem;color:var(--tinta2);line-height:1.4}
+.btns{display:flex;gap:6px;margin-top:auto}
+.btns .btn{flex:1;padding:10px 8px;font-size:.8rem}
+.montar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bloqueio{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 26px rgba(34,23,53,.12)}
+.bloqueio img{display:block;width:100%;max-height:340px;object-fit:cover}
+.bloqueio .txt{padding:18px;display:flex;flex-direction:column;gap:10px}
+.bloqueio h2{font-size:1.2rem;line-height:1.1}
+.bloqueio ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--tinta2)}
+.bloqueio li::before{content:"✓ ";color:var(--verde);font-weight:900}
+.preco{font-size:.9rem;color:var(--tinta2)}
+.preco b{font-size:1.5rem;color:var(--tinta)}
+.cupom{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px dashed var(--rosa);background:#fff0f7;border-radius:16px;padding:12px 14px}
+.cupom code{font-family:"Dela Gothic One",sans-serif;font-size:1.3rem;letter-spacing:.06em;color:var(--rosa)}
+form.sup{display:flex;flex-direction:column;gap:10px}
+form.sup input,form.sup textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--borda);background:#fff;outline:none;font-size:.95rem}
+form.sup textarea{min-height:120px;resize:vertical}
+.chamado{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 12px rgba(34,23,53,.06);font-size:.86rem;line-height:1.5}
+.chamado .resp{margin-top:8px;background:#f1ecfa;border-radius:12px;padding:10px 12px}
+.chamado small{color:var(--tinta2)}
+.passos{display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--tinta2);line-height:1.5;padding-left:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--borda);padding:8px 6px;padding-bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(34,23,53,.08)}
+.nav button{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:800;color:var(--tinta2);padding:4px 12px;border-radius:12px}
+.nav button i{font-style:normal;font-size:1.25rem}
+.nav button.ativo{color:var(--lilas);background:#f4eeff}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(13,8,23,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:600px){.modal{align-items:center}}
+.modal .caixa{position:relative}
+.modal .fechar{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.4rem;cursor:pointer;color:var(--tinta2)}
+.suporte-rod{margin-top:26px;text-align:center;font-size:.85rem;color:var(--tinta2)}
+.suporte-rod a{font-weight:800;color:var(--lilas)}
 </style>
 </head>
 <body>
 
 <section class="login" id="tela-login">
+  <button class="btn branco baixar-topo" id="baixar-login" type="button">📲 Baixar o app</button>
   <form class="caixa" id="form-login" novalidate>
     <span class="kicker">Área de acesso</span>
-    <h1>Calendários <em>K-pop 2027</em></h1>
-    <p>Digite o <b>mesmo e-mail que você usou na compra</b> para abrir os seus calendários.</p>
+    <h1 class="dela">Calendários <em style="white-space:nowrap">K-pop 2027</em></h1>
+    <p>Digite o <b>mesmo e-mail que você usou na compra</b> para abrir os seus conteúdos.</p>
     <input type="email" id="email" placeholder="seuemail@gmail.com" autocomplete="email" inputmode="email" required>
     <button class="btn" type="submit" id="entrar">Entrar</button>
     <div class="erro" id="erro"></div>
@@ -89,18 +143,24 @@ main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
 </section>
 
 <div id="tela-app" class="oculto">
-  <header class="topo">
-    <div class="linha"><div class="marca">Calendários <em>K-pop 2027</em></div><button class="sair" id="sair">Sair</button></div>
-    <div class="ola"><h1 id="ola">Oi! 💜</h1><p>Escolha o grupo, abra o PDF e imprima em casa ou na papelaria.</p></div>
-  </header>
+  <header class="topo"><div class="marca dela">Calendários <span class="grad" style="white-space:nowrap">K-pop 2027</span></div><button id="sair">Sair</button></header>
   <main id="conteudo"></main>
+  <nav class="nav" id="nav">
+    <button data-ir="inicio"><i>🏠</i>Início</button>
+    <button data-ir="calendarios"><i>🗓️</i>Calendários</button>
+    <button data-ir="app"><i>📲</i>App</button>
+    <button data-ir="suporte"><i>💬</i>Suporte</button>
+  </nav>
 </div>
 
+<div class="modal oculto" id="modal"><div class="caixa" id="modal-caixa"></div></div>
+
 <script>
-var API = "https://pdsnjmdgvwfomuvbjtiw.supabase.co/functions/v1/kpop-acesso";
+var FN = "https://pdsnjmdgvwfomuvbjtiw.supabase.co/functions/v1/";
 var SUPORTE = "suportedigitalht@gmail.com";
-// modelo do Canva bloqueado para edição: a cliente faz uma cópia (29/11)
-var EDITAVEL = "https://canva.link/rc77aony5xr9ooy";
+var EDITAVEL = "https://canva.link/rc77aony5xr9ooy"; // modelo bloqueado: a cliente faz uma cópia
+var CUPOM = "KPOP30";
+var CDN = "https://cdn.cdnwiapy.com.br/convert-hls/";
 var GRUPOS = [
   { id: "bts", nome: "BTS", fandom: "ARMY", c1: "#7B3FE4", c2: "#2E1A47" },
   { id: "stray-kids", nome: "Stray Kids", fandom: "STAY", c1: "#E4002B", c2: "#111111" },
@@ -111,55 +171,67 @@ var GRUPOS = [
   { id: "katseye", nome: "KATSEYE", fandom: "EYEKONS", c1: "#FF3E8A", c2: "#111111" },
   { id: "twice", nome: "TWICE", fandom: "ONCE", c1: "#FCC89B", c2: "#FF5FA2" },
   { id: "illit", nome: "ILLIT", fandom: "GLLIT", c1: "#9AD0F5", c2: "#F7C6DA" },
-  { id: "babymonster", nome: "BABYMONSTER", fandom: "MONSTIEZ", c1: "#D7263D", c2: "#111111" }
+  { id: "babymonster", nome: "BABYMONSTER", fandom: "MONSTIEZ", c1: "#D7263D", c2: "#111111" },
+  { id: "guerreiras-kpop", nome: "Guerreiras do K-pop", fandom: "Bônus", c1: "#FF4FA3", c2: "#9B6BFF", bonus: true }
 ];
-var BONUS_GRUPO = { id: "guerreiras-kpop", nome: "Guerreiras do K-pop", fandom: "Bônus", c1: "#FF4FA3", c2: "#9B6BFF" };
 var ESTILOS = [
-  { id: "chibi", nome: "Chibi de mesa", desc: "O grupo em versão chibi, em pé na mesa. Imprima em papel firme (180 a 250 g)." },
-  { id: "folhinha", nome: "Folhinha de 1 página", desc: "O ano todo numa folha só. Couché 150 g ou sulfite de 90 a 120 g." },
-  { id: "polaroid", nome: "Mini polaroid", desc: "Uma cartinha por mês no cavalete de papel. Papel firme ou fotográfico.", land: true },
-  { id: "recorte", nome: "Recorte que vai juntando", desc: "Os membros recortados, de pé, mês a mês. Papel firme (180 a 250 g)." },
+  { id: "chibi", nome: "Chibi de mesa", desc: "O grupo em versão chibi, em pé na mesa. Papel firme (180 a 250 g)." },
+  { id: "folhinha", nome: "Folhinha de 1 página", desc: "O ano todo numa folha só. Couché 150 g ou sulfite 90 a 120 g." },
+  { id: "polaroid", nome: "Mini polaroid", desc: "Uma cartinha por mês no cavalete de papel. Papel firme ou fotográfico." },
+  { id: "recorte", nome: "Recorte que vai juntando", desc: "Os membros recortados, de pé, mês a mês. Papel firme." },
   { id: "parede", nome: "De parede", desc: "Capa, página do fandom e 12 meses. Couché 150 g ou sulfite 120 g." }
 ];
-// conteúdo dos order bumps (29/11): arquivos no CDN da Wiapy, links em entregaveis/checkout-calendarios-kpop/wiapy/bumps/links-conteudo.json
-var CDN = "https://cdn.cdnwiapy.com.br/convert-hls/";
-var EXTRAS = [
-  { item: "photocards", nome: "Photocards K-pop para Imprimir", img: "img/bump-photocards.jpg", arquivos: [
-    { nome: "Photocards K-pop (58 folhas)", desc: "Cartões no tamanho oficial 5,5 × 8,5 cm, prontos para imprimir e recortar. PDF grande (430 MB): baixe no Wi-Fi.", img: "img/x-photocards.webp", url: "https://cdn.cdnwiapy.com.br/static/679a7c830606428ba0652d1d/458b567675f826ee22e2_-_kpop-bumps-photocards-kpop-5-5x8-5.pdf", tipo: "PDF" }
-  ] },
-  { item: "agendas", nome: "Agendas K-pop 2027", img: "img/bump-agendas.jpg", arquivos: [
-    { nome: "Agenda Escolar BTS", desc: "Miolo 1 dia por página e 2 dias por página, com as capas.", img: "img/x-agenda-bts.webp", url: CDN + "2480047c04d4710b2d50_-_kpop-bumps-agenda-escolar-bts.zip", tipo: "ZIP · 105 MB" },
-    { nome: "Agenda Stray Kids A5", desc: "Datada e permanente, 1 dia por página, com capa, contracapa e guarda.", img: "img/x-agenda-skz.webp", url: CDN + "35b83de4e93c4d1dca78_-_kpop-bumps-agenda-stray-kids-a5.zip", tipo: "ZIP · 87 MB" },
-    { nome: "Agenda Guerreiras do K-pop · 1 dia por página, datada A5", desc: "Capa, contracapa, guarda e miolo.", img: "img/x-agenda-guerreiras.webp", url: CDN + "a6e9402161f88b0d1c60_-_kpop-bumps-agenda-guerreiras-1dpp-datada-a5.zip", tipo: "ZIP · 120 MB" },
-    { nome: "Agenda Guerreiras do K-pop · 1 dia por página, permanente A5", desc: "Serve para começar em qualquer mês.", img: "img/x-agenda-guerreiras.webp", url: CDN + "89d44039be2d0b77d916_-_kpop-bumps-agenda-guerreiras-1dpp-permanente-a5.zip", tipo: "ZIP · 109 MB" },
-    { nome: "Agenda Guerreiras do K-pop · 2 dias por página, datada A5", desc: "Capa, contracapa, guarda e miolo.", img: "img/x-agenda-guerreiras.webp", url: CDN + "a4823f4d7170d92945d0_-_kpop-bumps-agenda-guerreiras-2dpp-datada-a5.zip", tipo: "ZIP · 115 MB" },
-    { nome: "Agenda Guerreiras do K-pop · 2 dias por página, permanente A5", desc: "Serve para começar em qualquer mês.", img: "img/x-agenda-guerreiras.webp", url: CDN + "3a84e8307f8eaa3b2f67_-_kpop-bumps-agenda-guerreiras-2dpp-permanente-a5.zip", tipo: "ZIP · 109 MB" },
-    { nome: "Agenda Guerreiras do K-pop · quadrada 18 × 18 cm", desc: "1 dia por página, permanente.", img: "img/x-agenda-guerreiras-18.webp", url: CDN + "e9b9dad17944f4e9ff5f_-_kpop-bumps-agenda-guerreiras-18x18.zip", tipo: "ZIP · 116 MB" },
-    { nome: "Planner Guerreiras do K-pop A5", desc: "Planner permanente com meses, divisórias e abas.", img: "img/x-planner-guerreiras.webp", url: CDN + "c0e0cfe6e292beda70cc_-_kpop-bumps-planner-guerreiras-a5.zip", tipo: "ZIP · 111 MB" }
-  ] },
-  { item: "kit-aulas", nome: "Kit Volta às Aulas K-pop", img: "img/bump-kit-aulas.jpg", arquivos: [
-    { nome: "Kit Escolar BTS 2027", desc: "Capas de caderno, etiquetas com nome, marca-páginas, caderno A5 e agenda escolar.", img: "img/x-kit-bts.webp", url: CDN + "e28240ac904faa9fdca9_-_kpop-bumps-kit-escolar-bts.zip", tipo: "ZIP · 116 MB" },
-    { nome: "Kit Volta às Aulas Stray Kids", desc: "Caderno A5 e universitário, capa de brochurão e de caderno de desenho, etiquetas, squeeze e régua.", img: "img/x-kit-skz.webp", url: CDN + "9a2e134c7788e974dbe2_-_kpop-bumps-kit-escolar-stray-kids.zip", tipo: "ZIP · 189 MB" },
-    { nome: "Livros de colorir Guerreiras do K-pop", desc: "Capas e miolos em A5, A6 e 24 × 19 cm. Arquivo grande: baixe no Wi-Fi.", img: "img/x-colorir-guerreiras.webp", url: CDN + "dea526269ee2df843dd7_-_kpop-bumps-guerreiras-livros-de-colorir.zip", tipo: "ZIP · 428 MB" },
-    { nome: "Bloquinho, papéis de carta e adesivos Guerreiras", desc: "Bloquinho A6, papéis de carta, cartela de adesivos e elementos.", img: "img/x-bloquinho-guerreiras.webp", url: CDN + "9e02261b6889a04f0ec1_-_kpop-bumps-guerreiras-bloquinho-papeis-adesivos.zip", tipo: "ZIP · 101 MB" }
-  ] }
+// produtos do app: o pack (sempre liberado para quem compra) e os 3 extras (order bump ou checkout avulso com cupom KPOP30)
+var PRODUTOS = [
+  { item: "calendarios", nome: "Calendários K-pop 2027", capa: "img/bts-chibi.webp", sub: "50 calendários + bônus" },
+  { item: "photocards", nome: "Photocards K-pop", capa: "img/bump-photocards.jpg", sub: "58 folhas para imprimir", preco: 12.90, checkout: "https://pay.wiapy.com/NhAF-SmLFe",
+    vantagens: ["58 folhas de photocards no tamanho oficial 5,5 × 8,5 cm", "Membros de vários grupos", "PDF pronto para imprimir e recortar"],
+    arquivos: [{ nome: "Photocards K-pop (58 folhas)", desc: "Tamanho oficial 5,5 × 8,5 cm. PDF grande (430 MB): baixe no Wi-Fi.", img: "img/x-photocards.webp", url: "https://cdn.cdnwiapy.com.br/static/679a7c830606428ba0652d1d/458b567675f826ee22e2_-_kpop-bumps-photocards-kpop-5-5x8-5.pdf", tipo: "PDF" }] },
+  { item: "agendas", nome: "Agendas K-pop 2027", capa: "img/bump-agendas.jpg", sub: "BTS, Stray Kids e Guerreiras", preco: 14.90, checkout: "https://pay.wiapy.com/RfjtEuyP-z",
+    vantagens: ["Agenda Escolar BTS (1 e 2 dias por página)", "Agenda Stray Kids A5 (datada e permanente)", "5 agendas + planner das Guerreiras do K-pop"],
+    arquivos: [
+      { nome: "Agenda Escolar BTS", desc: "Miolo 1 dia por página e 2 dias por página, com as capas.", img: "img/x-agenda-bts.webp", url: CDN + "2480047c04d4710b2d50_-_kpop-bumps-agenda-escolar-bts.zip", tipo: "ZIP · 105 MB" },
+      { nome: "Agenda Stray Kids A5", desc: "Datada e permanente, com capa, contracapa e guarda.", img: "img/x-agenda-skz.webp", url: CDN + "35b83de4e93c4d1dca78_-_kpop-bumps-agenda-stray-kids-a5.zip", tipo: "ZIP · 87 MB" },
+      { nome: "Guerreiras · 1 dia por página, datada A5", desc: "Capa, contracapa, guarda e miolo.", img: "img/x-agenda-guerreiras.webp", url: CDN + "a6e9402161f88b0d1c60_-_kpop-bumps-agenda-guerreiras-1dpp-datada-a5.zip", tipo: "ZIP · 120 MB" },
+      { nome: "Guerreiras · 1 dia por página, permanente A5", desc: "Para começar em qualquer mês.", img: "img/x-agenda-guerreiras.webp", url: CDN + "89d44039be2d0b77d916_-_kpop-bumps-agenda-guerreiras-1dpp-permanente-a5.zip", tipo: "ZIP · 109 MB" },
+      { nome: "Guerreiras · 2 dias por página, datada A5", desc: "Capa, contracapa, guarda e miolo.", img: "img/x-agenda-guerreiras.webp", url: CDN + "a4823f4d7170d92945d0_-_kpop-bumps-agenda-guerreiras-2dpp-datada-a5.zip", tipo: "ZIP · 115 MB" },
+      { nome: "Guerreiras · 2 dias por página, permanente A5", desc: "Para começar em qualquer mês.", img: "img/x-agenda-guerreiras.webp", url: CDN + "3a84e8307f8eaa3b2f67_-_kpop-bumps-agenda-guerreiras-2dpp-permanente-a5.zip", tipo: "ZIP · 109 MB" },
+      { nome: "Guerreiras · quadrada 18 × 18 cm", desc: "1 dia por página, permanente.", img: "img/x-agenda-guerreiras-18.webp", url: CDN + "e9b9dad17944f4e9ff5f_-_kpop-bumps-agenda-guerreiras-18x18.zip", tipo: "ZIP · 116 MB" },
+      { nome: "Planner Guerreiras A5", desc: "Planner permanente com meses, divisórias e abas.", img: "img/x-planner-guerreiras.webp", url: CDN + "c0e0cfe6e292beda70cc_-_kpop-bumps-planner-guerreiras-a5.zip", tipo: "ZIP · 111 MB" }
+    ] },
+  { item: "kit-aulas", nome: "Kit Volta às Aulas", capa: "img/bump-kit-aulas.jpg", sub: "Capas, etiquetas e mais", preco: 12.90, checkout: "https://pay.wiapy.com/Z3K3UhyyEN",
+    vantagens: ["Kit Escolar BTS 2027 (capas, etiquetas, marca-páginas)", "Kit Volta às Aulas Stray Kids (cadernos, etiquetas, squeeze, régua)", "Livros de colorir, bloquinho e adesivos das Guerreiras"],
+    arquivos: [
+      { nome: "Kit Escolar BTS 2027", desc: "Capas de caderno, etiquetas com nome, marca-páginas, caderno A5 e agenda escolar.", img: "img/x-kit-bts.webp", url: CDN + "e28240ac904faa9fdca9_-_kpop-bumps-kit-escolar-bts.zip", tipo: "ZIP · 116 MB" },
+      { nome: "Kit Volta às Aulas Stray Kids", desc: "Caderno A5 e universitário, capas, etiquetas, squeeze e régua.", img: "img/x-kit-skz.webp", url: CDN + "9a2e134c7788e974dbe2_-_kpop-bumps-kit-escolar-stray-kids.zip", tipo: "ZIP · 189 MB" },
+      { nome: "Livros de colorir Guerreiras", desc: "Capas e miolos em A5, A6 e 24 × 19 cm. Arquivo grande: baixe no Wi-Fi.", img: "img/x-colorir-guerreiras.webp", url: CDN + "dea526269ee2df843dd7_-_kpop-bumps-guerreiras-livros-de-colorir.zip", tipo: "ZIP · 428 MB" },
+      { nome: "Bloquinho, papéis e adesivos Guerreiras", desc: "Bloquinho A6, papéis de carta, cartela de adesivos e elementos.", img: "img/x-bloquinho-guerreiras.webp", url: CDN + "9e02261b6889a04f0ec1_-_kpop-bumps-guerreiras-bloquinho-papeis-adesivos.zip", tipo: "ZIP · 101 MB" }
+    ] }
 ];
 // e-mails de teste, só em localhost
 var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas"] };
 var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var NO_APP = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-var estado = { email: "", nome: "", itens: [], grupo: null };
+var estado = { email: "", nome: "", itens: [] };
+var pedidoInstalar = null;
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function reais(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
+function tem(item) { return estado.itens.indexOf(item) >= 0; }
+function post(fn, corpo) { return fetch(FN + fn, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) { return r.json(); }); }
 
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pedidoInstalar = e; });
+window.addEventListener("appinstalled", function () { pedidoInstalar = null; });
+
+/* ---------- login ---------- */
 function consultar(email) {
   if (LOCAL && TESTE[email]) return Promise.resolve({ itens: TESTE[email], nome: "Teste" });
-  return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email }) })
-    .then(function (r) { return r.json(); });
+  return post("kpop-acesso", { email: email });
 }
-
 function mostrarErro(html) { var e = $("erro"); e.innerHTML = html; e.style.display = "block"; }
-
 $("form-login").addEventListener("submit", function (ev) {
   ev.preventDefault();
   var email = $("email").value.trim().toLowerCase();
@@ -169,7 +241,7 @@ $("form-login").addEventListener("submit", function (ev) {
   consultar(email).then(function (r) {
     f.classList.remove("carregando"); $("entrar").textContent = "Entrar";
     if (!r || !r.itens || !r.itens.length) {
-      mostrarErro("Não achamos uma compra com <b>" + esc(email) + "</b>.<br>• Confira se é o mesmo e-mail da compra (olhe o e-mail de confirmação).<br>• Pagou agora? Espere 2 minutinhos e tente de novo.<br>• Ainda não deu? Fale com a gente: <a href=\"mailto:" + SUPORTE + "\">" + SUPORTE + "</a>");
+      mostrarErro("Não achamos uma compra com <b>" + esc(email) + "</b>.<br>• Confira se é o mesmo e-mail da compra (veja o e-mail de confirmação).<br>• Pagou agora? Espere 2 minutinhos e tente de novo.<br>• Ainda não deu? Fale com a gente: <a href=\"mailto:" + SUPORTE + "\">" + SUPORTE + "</a>");
       return;
     }
     try { localStorage.setItem("kp_email", email); } catch (e) {}
@@ -179,104 +251,249 @@ $("form-login").addEventListener("submit", function (ev) {
     mostrarErro("Não conseguimos conferir agora. Veja sua internet e tente de novo.");
   });
 });
-
-$("sair").addEventListener("click", function () {
-  try { localStorage.removeItem("kp_email"); } catch (e) {}
-  location.hash = ""; location.reload();
-});
+$("baixar-login").onclick = function () { instalar(); };
+$("sair").onclick = function () { try { localStorage.removeItem("kp_email"); } catch (e) {} location.hash = ""; location.reload(); };
 
 function abrir(email, r) {
-  estado.email = email; estado.nome = (r.nome || "").split(" ")[0]; estado.itens = r.itens || [];
+  estado.email = email; estado.nome = (r.nome || "").trim().split(" ")[0]; estado.itens = r.itens || [];
   $("tela-login").classList.add("oculto"); $("tela-app").classList.remove("oculto");
-  $("ola").textContent = estado.nome ? "Oi, " + estado.nome + "! 💜" : "Oi! 💜";
   render();
+  setTimeout(oferecerNotificacoes, 1200);
 }
 
-function tem(item) { return estado.itens.indexOf(item) >= 0; }
-
-function cardGrupo(g) {
-  return '<button class="grupo" style="--c1:' + g.c1 + '" data-g="' + g.id + '">' +
-    '<img src="img/' + g.id + '-chibi.webp" alt="' + esc(g.nome) + '" loading="lazy">' +
-    '<span class="nome"><b>' + esc(g.nome) + '</b><small>' + esc(g.fandom) + ' · 5 calendários</small></span></button>';
-}
-
-function cardPdf(titulo, desc, img, pdf, land) {
-  return '<div class="item' + (land ? " land" : "") + '"><img src="' + img + '" alt="" loading="lazy"><div class="txt"><h3>' + esc(titulo) + '</h3>' +
-    (desc ? '<p>' + esc(desc) + '</p>' : "") +
-    '<div class="btns"><a class="btn" href="' + pdf + '" target="_blank" rel="noopener">Abrir</a><a class="btn sec2" href="' + pdf + '" download>Baixar</a></div></div></div>';
-}
+/* ---------- telas ---------- */
+function rota() { return (location.hash || "#inicio").slice(1) || "inicio"; }
+function ir(r) { if (location.hash === "#" + r) render(); else location.hash = r; window.scrollTo(0, 0); }
+window.addEventListener("hashchange", function () { if (!$("tela-app").classList.contains("oculto")) { render(); window.scrollTo(0, 0); } });
+Array.prototype.forEach.call(document.querySelectorAll("#nav button"), function (b) { b.onclick = function () { ir(b.getAttribute("data-ir")); }; });
 
 function render() {
-  var c = $("conteudo");
-  var g = estado.grupo && (GRUPOS.concat([BONUS_GRUPO])).filter(function (x) { return x.id === estado.grupo; })[0];
-  if (g) {
-    var h = '<button class="voltar" id="voltar">← Todos os grupos</button>' +
-      '<div class="cab-grupo" style="--c1:' + g.c1 + ';--c2:' + g.c2 + '"><span class="bolinha"></span><div><h2>' + esc(g.nome) + '</h2><small>' + esc(g.fandom) + ' · 5 estilos com os 12 meses de 2027</small></div></div>' +
-      '<div class="sec"><h2>Calendários</h2><span>toque em Abrir</span></div><div class="lista">';
-    ESTILOS.forEach(function (s) { h += cardPdf(s.nome, s.desc, "img/" + g.id + "-" + s.id + ".webp", "pdf/" + g.id + "-" + s.id + ".pdf", s.land); });
-    h += '</div>' + dicaImpressao();
-    c.innerHTML = h;
-    $("voltar").onclick = function () { estado.grupo = null; location.hash = ""; render(); window.scrollTo(0, 0); };
-    return;
-  }
-  var h2 = '<div class="sec"><h2>Seus calendários</h2><span>10 grupos × 5 estilos</span></div><div class="grupos">';
-  GRUPOS.forEach(function (x) { h2 += cardGrupo(x); });
-  h2 += '</div>';
-  h2 += '<div class="sec"><h2>Bônus</h2><span>incluso no pack</span></div><div class="grupos">' + cardGrupo(BONUS_GRUPO) + '</div>';
-  h2 += '<div class="sec"><h2>Para imprimir e montar</h2></div><div class="lista">' +
-    cardPdf("Como imprimir e montar + cavalete", "O papel certo para cada estilo, o passo a passo e o molde do cavalete da mini polaroid.", "img/como-imprimir.webp", "pdf/como-imprimir-e-cavalete.pdf") +
+  var r = rota(), c = $("conteudo");
+  Array.prototype.forEach.call(document.querySelectorAll("#nav button"), function (b) {
+    var alvo = b.getAttribute("data-ir");
+    b.classList.toggle("ativo", alvo === r || (alvo === "calendarios" && r.indexOf("g-") === 0));
+  });
+  if (r === "calendarios") c.innerHTML = telaCalendarios();
+  else if (r.indexOf("g-") === 0) c.innerHTML = telaGrupo(r.slice(2));
+  else if (r === "suporte") { c.innerHTML = telaSuporte(); ligarSuporte(); }
+  else if (r === "app") { c.innerHTML = telaApp(); ligarApp(); }
+  else if (prod(r) && r !== "calendarios") c.innerHTML = telaProduto(prod(r));
+  else c.innerHTML = telaInicio();
+  ligarCliques(c);
+}
+function prod(item) { return PRODUTOS.filter(function (p) { return p.item === item; })[0]; }
+function ligarCliques(c) {
+  Array.prototype.forEach.call(c.querySelectorAll("[data-ir]"), function (b) { b.onclick = function () { ir(b.getAttribute("data-ir")); }; });
+  Array.prototype.forEach.call(c.querySelectorAll("[data-copiar]"), function (b) { b.onclick = function () { copiar(b.getAttribute("data-copiar"), b); }; });
+  Array.prototype.forEach.call(c.querySelectorAll("[data-passos]"), function (b) { b.onclick = function () { $(b.getAttribute("data-passos")).classList.toggle("oculto"); }; });
+}
+function voltar(alvo, txt) { return '<button class="voltar" data-ir="' + alvo + '">← ' + txt + '</button>'; }
+function rodape() { return '<p class="suporte-rod">Precisa de ajuda? <a href="#suporte">Fale com o suporte</a></p>'; }
+
+function telaInicio() {
+  var h = '<section class="hero"><div class="txt"><span class="kicker">Seu pack</span>' +
+    '<h1 class="dela">' + (estado.nome ? "Oi, " + esc(estado.nome) + "!<br>" : "") + '<span class="grad">2027</span> com o seu bias</h1>' +
+    '<p>50 calendários dos 10 grupos, prontos para imprimir.</p>' +
+    '<button class="btn branco" data-ir="calendarios">Abrir calendários →</button></div>' +
+    '<div class="mosaico"><img class="m1" src="img/stray-kids-parede.webp" alt=""><img class="m2" src="img/twice-folhinha.webp" alt=""><img class="m3" src="img/bts-chibi.webp" alt=""></div></section>';
+  h += '<div class="sec"><h2 class="dela">Meus conteúdos</h2><span>toque para abrir</span></div><div class="produtos">';
+  PRODUTOS.forEach(function (p) {
+    var ok = tem(p.item);
+    h += '<button class="prod' + (ok ? "" : " bloq") + '" data-ir="' + p.item + '"><img src="' + p.capa + '" alt="" loading="lazy">' +
+      (ok ? "" : '<span class="cadeado">🔒 Bloqueado</span>') +
+      '<span class="info"><b>' + esc(p.nome) + '</b><small style="color:var(--tinta2);font-size:.76rem">' + esc(p.sub) + '</small>' +
+      '<span class="acao">' + (ok ? "Acessar →" : "Desbloquear →") + '</span></span></button>';
+  });
+  h += '</div><div class="sec"><h2 class="dela">Atalhos</h2></div><div class="atalhos">' +
+    '<button class="atalho" data-ir="app"><i>📲</i>Baixar o app</button>' +
+    '<button class="atalho" data-ir="app"><i>🔔</i>Notificações</button>' +
+    '<button class="atalho" data-ir="suporte"><i>💬</i>Suporte</button></div>';
+  return h + rodape();
+}
+
+function telaCalendarios() {
+  var h = voltar("inicio", "Início") + '<div class="cab"><span class="bolinha"></span><div><h2 class="dela">Calendários K-pop 2027</h2><small>10 grupos × 5 estilos + bônus</small></div></div>';
+  h += '<div class="sec"><h2 class="dela">Imprimir e montar</h2><span>comece por aqui</span></div><div class="montar">' +
+    '<div class="item"><img src="img/como-imprimir.webp" alt="" loading="lazy"><div class="txt"><h3>Como imprimir e montar + cavalete</h3><p>O papel certo de cada estilo, o passo a passo e o molde do cavalete.</p>' +
+    '<div class="btns"><a class="btn" href="pdf/como-imprimir-e-cavalete.pdf" target="_blank" rel="noopener">Abrir</a><a class="btn claro" href="pdf/como-imprimir-e-cavalete.pdf" download>Baixar</a></div></div></div>' +
     '<div class="item"><img src="img/bts-parede.webp" alt="" loading="lazy"><div class="txt"><h3>Editável "coloque seu bias"</h3><p>Monte o calendário com a foto de quem você quiser, no Canva (grátis).</p>' +
     '<div class="btns"><a class="btn" href="' + EDITAVEL + '" target="_blank" rel="noopener">Abrir no Canva</a></div>' +
-    '<button class="btn sec2" type="button" id="ver-passos" style="flex:none">Como editar ▾</button>' +
-    '<ol id="passos" class="oculto" style="font-size:.8rem;color:var(--tinta2);line-height:1.5;padding-left:18px">' +
-    '<li>Toque em <b>Abrir no Canva</b> e entre com a sua conta (é grátis).</li>' +
-    '<li>O modelo abre <b>só para ver</b>. Vá em <b>Arquivo → Fazer uma cópia</b> (no app: toque nos 3 pontinhos → <b>Fazer uma cópia</b>).</li>' +
-    '<li>Na <b>sua cópia</b>, envie a foto do seu bias e arraste em cima do espaço com coração.</li>' +
-    '<li>Baixe em <b>PDF para impressão</b> e imprima em tamanho real.</li></ol>' +
-    '</div></div>' +
-    '</div>';
-  // extras comprados: cada um vira uma seção com os arquivos; os não comprados ficam juntos, com cadeado
-  var naoTem = [];
-  EXTRAS.forEach(function (x) {
-    if (!tem(x.item)) { naoTem.push(x); return; }
-    h2 += '<div class="sec"><h2>' + esc(x.nome) + '</h2><span class="selo ok">✓ Você comprou</span></div><div class="lista">';
-    x.arquivos.forEach(function (a) {
-      h2 += '<div class="item"><img src="' + a.img + '" alt="" loading="lazy"><div class="txt"><h3>' + esc(a.nome) + '</h3><p>' + esc(a.desc) + '</p>' +
-        '<div class="btns"><a class="btn" href="' + a.url + '" target="_blank" rel="noopener" download>Baixar · ' + esc(a.tipo) + '</a></div></div></div>';
-    });
-    h2 += '</div>';
+    '<button class="btn claro" data-passos="passos-canva">Como editar ▾</button>' +
+    '<ol class="passos oculto" id="passos-canva"><li>Toque em <b>Abrir no Canva</b> e entre na sua conta (é grátis).</li><li>O modelo abre <b>só para ver</b>: vá em <b>Arquivo → Fazer uma cópia</b> (no app: 3 pontinhos → Fazer uma cópia).</li><li>Na <b>sua cópia</b>, envie a foto do seu bias e arraste em cima do espaço com coração.</li><li>Baixe em <b>PDF para impressão</b> e imprima em tamanho real.</li></ol>' +
+    '</div></div></div>';
+  h += '<div class="sec"><h2 class="dela">Escolha o grupo</h2><span>5 estilos em cada</span></div><div class="grupos">';
+  GRUPOS.forEach(function (g) {
+    h += '<button class="grupo" style="--c1:' + g.c1 + '" data-ir="g-' + g.id + '"><img src="img/' + g.id + '-chibi.webp" alt="' + esc(g.nome) + '" loading="lazy">' +
+      '<span class="nome"><b>' + esc(g.nome) + '</b><small>' + esc(g.fandom) + (g.bonus ? " · grátis" : "") + ' · 5 calendários</small></span></button>';
   });
-  if (EXTRAS.length > naoTem.length) {
-    h2 += '<div class="dica" style="margin-top:14px"><b>Arquivos .ZIP:</b> no celular, toque no arquivo baixado e escolha <b>"Extrair"</b> (Android: app Arquivos; iPhone: app Arquivos, toque no .zip). ' +
-      'As capas vêm em <b>com sangria</b> (para gráfica) e <b>sem sangria</b> (para imprimir em casa).</div>';
-  }
-  if (naoTem.length) {
-    h2 += '<div class="sec"><h2>Extras</h2><span>itens adicionais</span></div><div class="lista">';
-    naoTem.forEach(function (x) {
-      h2 += '<div class="item bloq"><img src="' + x.img + '" alt="" loading="lazy" style="aspect-ratio:1/1"><div class="txt"><h3>' + esc(x.nome) + '</h3><span class="selo off">🔒 Não incluso na sua compra</span></div></div>';
-    });
-    h2 += '</div>';
-  }
-  h2 += dicaImpressao();
-  c.innerHTML = h2;
-  var vp = $("ver-passos"); if (vp) vp.onclick = function () { $("passos").classList.toggle("oculto"); };
-  Array.prototype.forEach.call(c.querySelectorAll(".grupo"), function (b) {
-    b.onclick = function () { estado.grupo = b.getAttribute("data-g"); location.hash = estado.grupo; render(); window.scrollTo(0, 0); };
-  });
+  h += '</div><div class="sec"><h2 class="dela">Dica</h2></div><div class="dica">Imprima em <b>tamanho real (100%)</b>, sem "ajustar à página". Sem impressora? Leve o PDF pelo celular numa papelaria ou gráfica.</div>';
+  return h + rodape();
 }
 
-function dicaImpressao() {
-  return '<div class="sec"><h2>Dica de impressão</h2></div><div class="dica">Imprima em <b>tamanho real (100%)</b>, sem "ajustar à página". ' +
-    'Não tem impressora? Leve o PDF pelo celular numa papelaria ou gráfica. Pode imprimir quantas vezes quiser.</div>' +
-    '<p class="suporte">Precisa de ajuda? <a href="mailto:' + SUPORTE + '">' + SUPORTE + '</a></p>';
+function telaGrupo(id) {
+  var g = GRUPOS.filter(function (x) { return x.id === id; })[0];
+  if (!g) return telaCalendarios();
+  var h = voltar("calendarios", "Todos os grupos") + '<div class="cab" style="--c1:' + g.c1 + ';--c2:' + g.c2 + '"><span class="bolinha"></span><div><h2 class="dela">' + esc(g.nome) + '</h2><small>' + esc(g.fandom) + ' · 12 meses de 2027</small></div></div><div class="lista" style="margin-top:12px">';
+  ESTILOS.forEach(function (s) {
+    var pdf = "pdf/" + g.id + "-" + s.id + ".pdf";
+    h += '<div class="item"><img src="img/' + g.id + '-' + s.id + '.webp" alt="" loading="lazy"><div class="txt"><h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p>' +
+      '<div class="btns"><a class="btn" href="' + pdf + '" target="_blank" rel="noopener">Abrir</a><a class="btn claro" href="' + pdf + '" download>Baixar</a></div></div></div>';
+  });
+  return h + '</div>' + rodape();
 }
 
-window.addEventListener("hashchange", function () {
-  var id = location.hash.replace("#", "");
-  if (!$("tela-app").classList.contains("oculto")) { estado.grupo = id || null; render(); }
-});
+function telaProduto(p) {
+  var h = voltar("inicio", "Início");
+  if (!tem(p.item)) {
+    var cupom = cupomLiberado();
+    h += '<div class="bloqueio" style="margin-top:14px"><img src="' + p.capa + '" alt=""><div class="txt"><span class="selo off">🔒 Ainda não está na sua conta</span>' +
+      '<h2 class="dela">' + esc(p.nome) + '</h2><ul>' + p.vantagens.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul>' +
+      '<div class="preco">Pagamento único: <b>' + reais(p.preco) + '</b>' + (cupom ? ' · com o cupom fica <b style="color:var(--rosa)">' + reais(p.preco * 0.7) + '</b>' : "") + '</div>' +
+      (cupom ? '<div class="cupom"><div><small style="color:var(--tinta2);font-weight:700">Seu cupom de 30% OFF</small><br><code>' + CUPOM + '</code></div><button class="btn claro" data-copiar="' + CUPOM + '">Copiar</button></div>'
+             : '<div class="dica">🔔 <b>Ative as notificações</b> e ganhe um cupom de <b>30% OFF</b> para desbloquear. <a href="#app" style="font-weight:800;color:var(--lilas)">Ativar agora</a></div>') +
+      '<a class="btn cheio" href="' + p.checkout + '" target="_blank" rel="noopener">Desbloquear agora</a>' +
+      '<p style="font-size:.78rem;color:var(--tinta2)">Use o mesmo e-mail (<b>' + esc(estado.email) + '</b>) na compra: o conteúdo aparece aqui sozinho em até 2 minutos.</p></div></div>';
+    return h + rodape();
+  }
+  h += '<div class="cab"><span class="bolinha"></span><div><h2 class="dela">' + esc(p.nome) + '</h2><small>' + esc(p.sub) + '</small></div></div><div class="lista" style="margin-top:12px">';
+  p.arquivos.forEach(function (a) {
+    h += '<div class="item"><img src="' + a.img + '" alt="" loading="lazy"><div class="txt"><h3>' + esc(a.nome) + '</h3><p>' + esc(a.desc) + '</p>' +
+      '<div class="btns"><a class="btn" href="' + a.url + '" target="_blank" rel="noopener" download>Baixar · ' + esc(a.tipo) + '</a></div></div></div>';
+  });
+  h += '</div>';
+  if (p.arquivos.some(function (a) { return /ZIP/.test(a.tipo); }))
+    h += '<div class="dica" style="margin-top:14px"><b>Arquivos .ZIP:</b> no celular, abra o arquivo baixado no app <b>Arquivos</b> e toque em <b>Extrair</b>. As capas vêm <b>com sangria</b> (para gráfica) e <b>sem sangria</b> (para imprimir em casa).</div>';
+  return h + rodape();
+}
 
-// já entrou antes neste aparelho: confere de novo (estorno tira o acesso)
+/* ---------- suporte ---------- */
+function telaSuporte() {
+  return voltar("inicio", "Início") + '<div class="cab"><span class="bolinha"></span><div><h2 class="dela">Suporte</h2><small>respondemos em até 24 h</small></div></div>' +
+    '<div class="dica" style="margin:12px 0">Antes de escrever: as respostas mais comuns estão aqui embaixo. Se não resolver, mande sua mensagem.</div>' +
+    '<details class="chamado" style="margin-bottom:8px"><summary><b>Não consigo abrir o PDF</b></summary><p style="margin-top:6px">Toque em <b>Baixar</b> e abra pelo app de PDF do celular (ou o Google Drive). PDFs grandes demoram um pouco no 4G: prefira o Wi-Fi.</p></details>' +
+    '<details class="chamado" style="margin-bottom:8px"><summary><b>Como abro o arquivo .ZIP?</b></summary><p style="margin-top:6px">Abra o app <b>Arquivos</b> do celular, toque no .zip baixado e escolha <b>Extrair</b>. No computador, clique com o botão direito → Extrair tudo.</p></details>' +
+    '<details class="chamado" style="margin-bottom:8px"><summary><b>Qual papel eu uso?</b></summary><p style="margin-top:6px">Chibi, recorte e polaroid: couché 180 a 250 g ou papel fotográfico. Folhinha e parede: couché 150 g ou sulfite 90 a 120 g.</p></details>' +
+    '<details class="chamado" style="margin-bottom:16px"><summary><b>Comprei um extra e ele está bloqueado</b></summary><p style="margin-top:6px">Confira se usou o mesmo e-mail nas duas compras. Pagamentos por Pix liberam em até 2 minutos: toque em Sair e entre de novo.</p></details>' +
+    '<form class="sup" id="form-sup"><input id="sup-assunto" maxlength="120" placeholder="Assunto (ex.: não consigo baixar)"><textarea id="sup-msg" maxlength="3000" placeholder="Conte o que aconteceu"></textarea>' +
+    '<button class="btn" type="submit">Enviar mensagem</button><div class="erro" id="sup-erro"></div></form>' +
+    '<div class="sec"><h2 class="dela">Minhas mensagens</h2></div><div id="sup-lista" style="display:flex;flex-direction:column;gap:10px"><p style="color:var(--tinta2);font-size:.85rem">Carregando…</p></div>' +
+    '<p class="suporte-rod">Também pelo e-mail <a href="mailto:' + SUPORTE + '">' + SUPORTE + '</a></p>';
+}
+function ligarSuporte() {
+  carregarChamados();
+  $("form-sup").onsubmit = function (ev) {
+    ev.preventDefault();
+    var a = $("sup-assunto").value.trim(), m = $("sup-msg").value.trim(), e = $("sup-erro");
+    e.style.display = "none";
+    if (!a || m.length < 3) { e.textContent = "Preencha o assunto e a mensagem."; e.style.display = "block"; return; }
+    var f = $("form-sup"); f.classList.add("carregando");
+    post("kpop-suporte", { acao: "enviar", email: estado.email, assunto: a, mensagem: m }).then(function (r) {
+      f.classList.remove("carregando");
+      if (!r || !r.ok) { e.textContent = r && r.erro === "limite de chamados por hoje" ? "Você já mandou várias mensagens hoje. Aguarde a nossa resposta." : "Não deu para enviar agora. Tente de novo ou mande para " + SUPORTE + "."; e.style.display = "block"; return; }
+      $("sup-assunto").value = ""; $("sup-msg").value = "";
+      e.style.display = "block"; e.style.background = "#dcfbe9"; e.style.color = "#0d7a46"; e.textContent = "Mensagem enviada! A resposta aparece aqui embaixo.";
+      carregarChamados();
+    }).catch(function () { f.classList.remove("carregando"); e.textContent = "Sem conexão. Tente de novo."; e.style.display = "block"; });
+  };
+}
+function carregarChamados() {
+  post("kpop-suporte", { acao: "listar", email: estado.email }).then(function (r) {
+    var l = $("sup-lista"); if (!l) return;
+    var cs = (r && r.chamados) || [];
+    if (!cs.length) { l.innerHTML = '<p style="color:var(--tinta2);font-size:.85rem">Você ainda não mandou nenhuma mensagem.</p>'; return; }
+    l.innerHTML = cs.map(function (x) {
+      return '<div class="chamado"><b>' + esc(x.assunto) + '</b> <small>· ' + new Date(x.criado_em).toLocaleDateString("pt-BR") + '</small><p>' + esc(x.mensagem) + '</p>' +
+        (x.resposta ? '<div class="resp"><b>Resposta:</b> ' + esc(x.resposta) + '</div>' : '<small>⏳ Aguardando resposta</small>') + '</div>';
+    }).join("");
+  }).catch(function () {});
+}
+
+/* ---------- app e notificações ---------- */
+var PUSH_OK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function cupomLiberado() { try { return localStorage.getItem("kp_cupom") === CUPOM; } catch (e) { return false; } }
+function telaApp() {
+  var h = voltar("inicio", "Início") + '<div class="cab"><span class="bolinha"></span><div><h2 class="dela">Aplicativo</h2><small>instale e ative as notificações</small></div></div>';
+  h += '<div class="sec"><h2 class="dela">Baixar o app</h2></div>';
+  if (NO_APP) h += '<div class="dica">✅ Você já está usando o app. Ele fica na tela inicial do seu celular.</div>';
+  else h += '<div class="item"><div class="txt"><h3>📲 Calendários K-pop 2027 na tela inicial</h3><p>Abre direto nos seus conteúdos, sem precisar procurar o e-mail.</p>' +
+    '<button class="btn" id="btn-instalar">Baixar o app</button>' +
+    '<ol class="passos ' + (IOS ? "" : "oculto") + '" id="passos-ios"><li>No <b>Safari</b>, toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto!</li></ol>' +
+    '<ol class="passos oculto" id="passos-android"><li>Toque nos <b>3 pontinhos</b> do navegador (canto de cima).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme. Pronto!</li></ol></div></div>';
+  h += '<div class="sec"><h2 class="dela">Notificações</h2></div>';
+  if (cupomLiberado()) {
+    h += '<div class="item"><div class="txt"><span class="selo">🔔 Notificações ativas</span><h3>Seu cupom de 30% OFF na próxima compra</h3>' +
+      '<div class="cupom"><code>' + CUPOM + '</code><button class="btn claro" data-copiar="' + CUPOM + '">Copiar</button></div>' +
+      '<p>Use no checkout de qualquer extra bloqueado (Photocards, Agendas ou Kit Volta às Aulas).</p></div></div>';
+  } else if (!PUSH_OK) {
+    h += '<div class="dica">' + (IOS ? "No iPhone, as notificações funcionam com o <b>app instalado</b>: siga os passos acima, abra pelo ícone e volte aqui." : "Seu navegador não aceita notificações. Tente pelo Chrome.") + '</div>';
+  } else {
+    h += '<div class="item"><div class="txt"><h3>🔔 Ative as notificações e ganhe 30% OFF</h3><p>Receba novidades e promoções do K-pop, e já ganhe um cupom de 30% de desconto na sua próxima compra.</p>' +
+      '<button class="btn" id="btn-notif">Ativar notificações</button><div class="erro" id="notif-erro"></div></div></div>';
+  }
+  return h + rodape();
+}
+function ligarApp() {
+  var bi = $("btn-instalar"); if (bi) bi.onclick = instalar;
+  var bn = $("btn-notif"); if (bn) bn.onclick = function () { ativarNotificacoes(function (ok, msg) { if (ok) render(); else { var e = $("notif-erro"); e.innerHTML = msg; e.style.display = "block"; } }); };
+}
+function instalar() {
+  if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar.userChoice.then(function () { pedidoInstalar = null; }); return; }
+  if ($("tela-app").classList.contains("oculto")) { modalInstalar(); return; }
+  var p = $(IOS ? "passos-ios" : "passos-android"); if (p) p.classList.remove("oculto");
+}
+function modalInstalar() {
+  abrirModal('<span class="kicker">Baixar o app</span><h1 class="dela" style="font-size:1.25rem;margin:12px 0">K-pop 2027 na tela inicial</h1>' +
+    (IOS ? '<ol class="passos" style="text-align:left"><li>No <b>Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta).</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>'
+         : '<ol class="passos" style="text-align:left"><li>Toque nos <b>3 pontinhos</b> do navegador.</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme.</li></ol>') +
+    '<button class="btn cheio" style="margin-top:16px" id="m-ok">Entendi</button>');
+  $("m-ok").onclick = fecharModal;
+}
+function b64(chave) { var p = "=".repeat((4 - chave.length % 4) % 4), s = atob((chave + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+function ativarNotificacoes(fim) {
+  if (!PUSH_OK) { fim(false, "Seu aparelho não aceita notificações por aqui."); return; }
+  Notification.requestPermission().then(function (perm) {
+    if (perm !== "granted") { fim(false, "As notificações ficaram bloqueadas. Libere nas configurações do navegador (cadeado ao lado do endereço) e tente de novo."); return; }
+    return Promise.all([navigator.serviceWorker.ready, post("kpop-push", { acao: "chave" })]).then(function (x) {
+      var reg = x[0], chave = x[1].publica;
+      return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(chave) }); });
+    }).then(function (sub) {
+      return post("kpop-push", { acao: "inscrever", email: estado.email, sub: sub.toJSON() });
+    }).then(function (r) {
+      if (!r || !r.ok) throw new Error("inscricao");
+      try { localStorage.setItem("kp_cupom", r.cupom || CUPOM); } catch (e) {}
+      fim(true);
+    });
+  }).catch(function () { fim(false, "Não deu para ativar agora. Tente de novo em instantes."); });
+}
+function oferecerNotificacoes() {
+  if (!PUSH_OK || cupomLiberado() || Notification.permission === "denied") return;
+  try { if (sessionStorage.getItem("kp_notif_vista")) return; sessionStorage.setItem("kp_notif_vista", "1"); } catch (e) {}
+  abrirModal('<button class="fechar" id="m-fechar">×</button><div style="font-size:2.4rem">🔔</div><h1 class="dela" style="font-size:1.3rem;margin:8px 0">Ganhe <em>30% OFF</em></h1>' +
+    '<p>Ative as notificações e ganhe um <b>cupom de 30% de desconto</b> na sua próxima compra.</p>' +
+    '<button class="btn cheio" style="margin-top:16px" id="m-permitir">Permitir notificações</button><div class="erro" id="m-erro"></div>' +
+    '<button class="btn claro cheio" style="margin-top:8px" id="m-depois">Agora não</button>');
+  $("m-fechar").onclick = $("m-depois").onclick = fecharModal;
+  $("m-permitir").onclick = function () {
+    ativarNotificacoes(function (ok, msg) {
+      if (!ok) { var e = $("m-erro"); e.innerHTML = msg; e.style.display = "block"; return; }
+      abrirModal('<div style="font-size:2.4rem">🎉</div><h1 class="dela" style="font-size:1.3rem;margin:8px 0">Seu cupom chegou!</h1>' +
+        '<p>Use na sua próxima compra e ganhe <b>30% OFF</b>. Guarde este código:</p>' +
+        '<div class="cupom" style="margin-top:14px"><code>' + CUPOM + '</code><button class="btn claro" id="m-copiar">Copiar</button></div>' +
+        '<p style="font-size:.8rem;margin-top:10px">Ele também fica salvo na aba <b>App</b>.</p><button class="btn cheio" style="margin-top:14px" id="m-ok">Fechar</button>');
+      $("m-copiar").onclick = function () { copiar(CUPOM, $("m-copiar")); };
+      $("m-ok").onclick = function () { fecharModal(); render(); };
+    });
+  };
+}
+function abrirModal(html) { $("modal-caixa").innerHTML = html; $("modal").classList.remove("oculto"); }
+function fecharModal() { $("modal").classList.add("oculto"); }
+$("modal").onclick = function (e) { if (e.target === $("modal")) fecharModal(); };
+function copiar(txt, botao) {
+  var ok = function () { if (botao) { var t = botao.textContent; botao.textContent = "Copiado ✓"; setTimeout(function () { botao.textContent = t; }, 1800); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
+}
+
+// já entrou antes neste aparelho (ou veio pelo link do e-mail): confere de novo (estorno tira o acesso)
 (function () {
   var salvo = ""; try { salvo = localStorage.getItem("kp_email") || ""; } catch (e) {}
   var q = new URLSearchParams(location.search).get("email");
@@ -284,7 +501,7 @@ window.addEventListener("hashchange", function () {
   if (!email) return;
   $("email").value = email;
   consultar(email).then(function (r) {
-    if (r && r.itens && r.itens.length) { estado.grupo = location.hash.replace("#", "") || null; abrir(email, r); }
+    if (r && r.itens && r.itens.length) { try { localStorage.setItem("kp_email", email); } catch (e) {} abrir(email, r); }
   }).catch(function () {});
 })();
 </script>
