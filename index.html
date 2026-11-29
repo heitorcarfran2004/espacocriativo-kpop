@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0817">
+<title>Calendários K-pop 2027 · Área de acesso</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* App de membros do Pack de Calendários K-pop 2027 (29/11/2026).
+   Login pelo e-mail da compra: a função kpop-acesso (Supabase pdsnjmdg) devolve o que o e-mail comprou,
+   gravado pelo webhook da Wiapy (kpop-webhook). Itens: calendarios, photocards, agendas, kit-aulas. */
+:root{--noite:#0d0817;--tinta:#221735;--tinta2:#5f5178;--lilas:#9b6bff;--lilas2:#c9a7ff;--rosa:#ff4fa3;--creme:#fbf7ff;--borda:#eadfff;--verde:#2fd58e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--creme);color:var(--tinta);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+a{color:inherit}
+.topo{position:relative;overflow:hidden;color:#fff;padding:22px 18px 30px;border-radius:0 0 28px 28px;background:radial-gradient(55% 60% at 10% 0%,rgba(155,107,255,.45) 0%,transparent 70%),radial-gradient(45% 60% at 100% 30%,rgba(255,79,163,.32) 0%,transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/18px 18px,var(--noite)}
+.topo .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:980px;margin:0 auto}
+.marca{font-family:"Dela Gothic One",sans-serif;font-size:1.05rem;letter-spacing:.01em;line-height:1.1}
+.marca em{font-style:normal;background:linear-gradient(90deg,#ff8cc6,var(--lilas2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sair{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer}
+.ola{max-width:980px;margin:18px auto 0}
+.ola h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(1.4rem,6vw,2.1rem);line-height:1.1;text-transform:uppercase}
+.ola p{color:#d9cdef;margin-top:6px;font-size:.95rem}
+main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.sec{margin:26px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em}
+.sec span{font-size:.8rem;color:var(--tinta2);font-weight:600}
+.kicker{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px;color:#fff;background:linear-gradient(90deg,var(--lilas),var(--rosa))}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grupo{position:relative;border:0;cursor:pointer;text-align:left;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(34,23,53,.10);transition:transform .15s}
+.grupo:active{transform:scale(.97)}
+.grupo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#eee}
+.grupo .nome{display:block;padding:10px 12px 12px;border-top:5px solid var(--c1)}
+.grupo b{display:block;font-weight:800;font-size:.98rem}
+.grupo small{color:var(--tinta2);font-weight:600;font-size:.76rem}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(34,23,53,.10);display:flex;flex-direction:column}
+.item img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#f1ecfa}
+.item.land img{aspect-ratio:4/3}
+.item .txt{padding:11px 12px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{font-size:.95rem;font-weight:800;line-height:1.25}
+.item p{font-size:.8rem;color:var(--tinta2);line-height:1.4}
+.btns{display:flex;gap:6px;margin-top:auto}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border:0;cursor:pointer;border-radius:12px;padding:10px 8px;font-weight:800;font-size:.82rem;color:#fff;background:linear-gradient(90deg,var(--lilas),var(--rosa));box-shadow:0 6px 14px rgba(255,79,163,.25)}
+.btn.sec2{background:#f1ecfa;color:var(--tinta);box-shadow:none}
+.selo{display:inline-block;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:99px;background:#fff3d6;color:#8a5a00;align-self:flex-start}
+.selo.ok{background:#dcfbe9;color:#0d7a46}
+.selo.off{background:#eee;color:#666}
+.bloq img{filter:grayscale(.6) opacity(.6)}
+.voltar{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--borda);border-radius:99px;padding:8px 14px;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--tinta)}
+.cab-grupo{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.cab-grupo .bolinha{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));flex:0 0 42px}
+.cab-grupo h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.5rem;text-transform:uppercase;line-height:1}
+.cab-grupo small{color:var(--tinta2);font-weight:700}
+.dica{background:#fff;border:1.5px solid var(--borda);border-radius:18px;padding:14px 16px;font-size:.9rem;line-height:1.5;color:var(--tinta2)}
+.dica b{color:var(--tinta)}
+.suporte{margin-top:30px;text-align:center;font-size:.88rem;color:var(--tinta2)}
+.suporte a{font-weight:800;color:var(--lilas)}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(55% 40% at 10% 8%,rgba(155,107,255,.45) 0%,transparent 70%),radial-gradient(45% 35% at 95% 35%,rgba(255,79,163,.3) 0%,transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px) 0 0/18px 18px,var(--noite)}
+.caixa{width:100%;max-width:400px;background:#fff;border-radius:26px;padding:28px 22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:center}
+.caixa h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.5rem;line-height:1.1;text-transform:uppercase;margin:12px 0 6px}
+.caixa h1 em{font-style:normal;background:linear-gradient(90deg,var(--rosa),var(--lilas));-webkit-background-clip:text;background-clip:text;color:transparent}
+.caixa p{color:var(--tinta2);font-size:.92rem;line-height:1.5}
+.caixa input{width:100%;margin-top:18px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--borda);font-size:1rem;outline:none}
+.caixa input:focus{border-color:var(--lilas)}
+.caixa .btn{width:100%;margin-top:12px;padding:14px;font-size:1rem}
+.erro{margin-top:12px;font-size:.86rem;color:#b3123f;line-height:1.45;display:none;text-align:left;background:#fff0f4;border-radius:12px;padding:10px 12px}
+.carregando{opacity:.6;pointer-events:none}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+
+<section class="login" id="tela-login">
+  <form class="caixa" id="form-login" novalidate>
+    <span class="kicker">Área de acesso</span>
+    <h1>Calendários <em>K-pop 2027</em></h1>
+    <p>Digite o <b>mesmo e-mail que você usou na compra</b> para abrir os seus calendários.</p>
+    <input type="email" id="email" placeholder="seuemail@gmail.com" autocomplete="email" inputmode="email" required>
+    <button class="btn" type="submit" id="entrar">Entrar</button>
+    <div class="erro" id="erro"></div>
+  </form>
+</section>
+
+<div id="tela-app" class="oculto">
+  <header class="topo">
+    <div class="linha"><div class="marca">Calendários <em>K-pop 2027</em></div><button class="sair" id="sair">Sair</button></div>
+    <div class="ola"><h1 id="ola">Oi! 💜</h1><p>Escolha o grupo, abra o PDF e imprima em casa ou na papelaria.</p></div>
+  </header>
+  <main id="conteudo"></main>
+</div>
+
+<script>
+var API = "https://pdsnjmdgvwfomuvbjtiw.supabase.co/functions/v1/kpop-acesso";
+var SUPORTE = "suportedigitalht@gmail.com";
+var GRUPOS = [
+  { id: "bts", nome: "BTS", fandom: "ARMY", c1: "#7B3FE4", c2: "#2E1A47" },
+  { id: "stray-kids", nome: "Stray Kids", fandom: "STAY", c1: "#E4002B", c2: "#111111" },
+  { id: "enhypen", nome: "ENHYPEN", fandom: "ENGENE", c1: "#B5121B", c2: "#0D0D0D" },
+  { id: "seventeen", nome: "SEVENTEEN", fandom: "CARAT", c1: "#F7CAC9", c2: "#92A8D1" },
+  { id: "ateez", nome: "ATEEZ", fandom: "ATINY", c1: "#D0021B", c2: "#111111" },
+  { id: "blackpink", nome: "BLACKPINK", fandom: "BLINK", c1: "#F7A7BB", c2: "#111111" },
+  { id: "katseye", nome: "KATSEYE", fandom: "EYEKONS", c1: "#FF3E8A", c2: "#111111" },
+  { id: "twice", nome: "TWICE", fandom: "ONCE", c1: "#FCC89B", c2: "#FF5FA2" },
+  { id: "illit", nome: "ILLIT", fandom: "GLLIT", c1: "#9AD0F5", c2: "#F7C6DA" },
+  { id: "babymonster", nome: "BABYMONSTER", fandom: "MONSTIEZ", c1: "#D7263D", c2: "#111111" }
+];
+var BONUS_GRUPO = { id: "guerreiras-kpop", nome: "Guerreiras do K-pop", fandom: "Bônus", c1: "#FF4FA3", c2: "#9B6BFF" };
+var ESTILOS = [
+  { id: "chibi", nome: "Chibi de mesa", desc: "O grupo em versão chibi, em pé na mesa. Imprima em papel firme (180 a 250 g)." },
+  { id: "folhinha", nome: "Folhinha de 1 página", desc: "O ano todo numa folha só. Couché 150 g ou sulfite de 90 a 120 g." },
+  { id: "polaroid", nome: "Mini polaroid", desc: "Uma cartinha por mês no cavalete de papel. Papel firme ou fotográfico.", land: true },
+  { id: "recorte", nome: "Recorte que vai juntando", desc: "Os membros recortados, de pé, mês a mês. Papel firme (180 a 250 g)." },
+  { id: "parede", nome: "De parede", desc: "Capa, página do fandom e 12 meses. Couché 150 g ou sulfite 120 g." }
+];
+var EXTRAS = [
+  { item: "photocards", nome: "Photocards K-pop para Imprimir", img: "img/bump-photocards.jpg" },
+  { item: "agendas", nome: "Agendas K-pop 2027", img: "img/bump-agendas.jpg" },
+  { item: "kit-aulas", nome: "Kit Volta às Aulas K-pop", img: "img/bump-kit-aulas.jpg" }
+];
+// e-mails de teste, só em localhost
+var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas"] };
+var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+var estado = { email: "", nome: "", itens: [], grupo: null };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+function consultar(email) {
+  if (LOCAL && TESTE[email]) return Promise.resolve({ itens: TESTE[email], nome: "Teste" });
+  return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email }) })
+    .then(function (r) { return r.json(); });
+}
+
+function mostrarErro(html) { var e = $("erro"); e.innerHTML = html; e.style.display = "block"; }
+
+$("form-login").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var email = $("email").value.trim().toLowerCase();
+  $("erro").style.display = "none";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { mostrarErro("Digite um e-mail válido, do jeito que você usou na compra."); return; }
+  var f = $("form-login"); f.classList.add("carregando"); $("entrar").textContent = "Conferindo…";
+  consultar(email).then(function (r) {
+    f.classList.remove("carregando"); $("entrar").textContent = "Entrar";
+    if (!r || !r.itens || !r.itens.length) {
+      mostrarErro("Não achamos uma compra com <b>" + esc(email) + "</b>.<br>• Confira se é o mesmo e-mail da compra (olhe o e-mail de confirmação).<br>• Pagou agora? Espere 2 minutinhos e tente de novo.<br>• Ainda não deu? Fale com a gente: <a href=\"mailto:" + SUPORTE + "\">" + SUPORTE + "</a>");
+      return;
+    }
+    try { localStorage.setItem("kp_email", email); } catch (e) {}
+    abrir(email, r);
+  }).catch(function () {
+    f.classList.remove("carregando"); $("entrar").textContent = "Entrar";
+    mostrarErro("Não conseguimos conferir agora. Veja sua internet e tente de novo.");
+  });
+});
+
+$("sair").addEventListener("click", function () {
+  try { localStorage.removeItem("kp_email"); } catch (e) {}
+  location.hash = ""; location.reload();
+});
+
+function abrir(email, r) {
+  estado.email = email; estado.nome = (r.nome || "").split(" ")[0]; estado.itens = r.itens || [];
+  $("tela-login").classList.add("oculto"); $("tela-app").classList.remove("oculto");
+  $("ola").textContent = estado.nome ? "Oi, " + estado.nome + "! 💜" : "Oi! 💜";
+  render();
+}
+
+function tem(item) { return estado.itens.indexOf(item) >= 0; }
+
+function cardGrupo(g) {
+  return '<button class="grupo" style="--c1:' + g.c1 + '" data-g="' + g.id + '">' +
+    '<img src="img/' + g.id + '-chibi.webp" alt="' + esc(g.nome) + '" loading="lazy">' +
+    '<span class="nome"><b>' + esc(g.nome) + '</b><small>' + esc(g.fandom) + ' · 5 calendários</small></span></button>';
+}
+
+function cardPdf(titulo, desc, img, pdf, land) {
+  return '<div class="item' + (land ? " land" : "") + '"><img src="' + img + '" alt="" loading="lazy"><div class="txt"><h3>' + esc(titulo) + '</h3>' +
+    (desc ? '<p>' + esc(desc) + '</p>' : "") +
+    '<div class="btns"><a class="btn" href="' + pdf + '" target="_blank" rel="noopener">Abrir</a><a class="btn sec2" href="' + pdf + '" download>Baixar</a></div></div></div>';
+}
+
+function render() {
+  var c = $("conteudo");
+  var g = estado.grupo && (GRUPOS.concat([BONUS_GRUPO])).filter(function (x) { return x.id === estado.grupo; })[0];
+  if (g) {
+    var h = '<button class="voltar" id="voltar">← Todos os grupos</button>' +
+      '<div class="cab-grupo" style="--c1:' + g.c1 + ';--c2:' + g.c2 + '"><span class="bolinha"></span><div><h2>' + esc(g.nome) + '</h2><small>' + esc(g.fandom) + ' · 5 estilos com os 12 meses de 2027</small></div></div>' +
+      '<div class="sec"><h2>Calendários</h2><span>toque em Abrir</span></div><div class="lista">';
+    ESTILOS.forEach(function (s) { h += cardPdf(s.nome, s.desc, "img/" + g.id + "-" + s.id + ".webp", "pdf/" + g.id + "-" + s.id + ".pdf", s.land); });
+    h += '</div>' + dicaImpressao();
+    c.innerHTML = h;
+    $("voltar").onclick = function () { estado.grupo = null; location.hash = ""; render(); window.scrollTo(0, 0); };
+    return;
+  }
+  var h2 = '<div class="sec"><h2>Seus calendários</h2><span>10 grupos × 5 estilos</span></div><div class="grupos">';
+  GRUPOS.forEach(function (x) { h2 += cardGrupo(x); });
+  h2 += '</div>';
+  h2 += '<div class="sec"><h2>Bônus</h2><span>incluso no pack</span></div><div class="grupos">' + cardGrupo(BONUS_GRUPO) + '</div>';
+  h2 += '<div class="sec"><h2>Para imprimir e montar</h2></div><div class="lista">' +
+    cardPdf("Como imprimir e montar + cavalete", "O papel certo para cada estilo, o passo a passo e o molde do cavalete da mini polaroid.", "img/como-imprimir.webp", "pdf/como-imprimir-e-cavalete.pdf") +
+    '<div class="item"><img src="img/bts-parede.webp" alt="" loading="lazy" style="filter:saturate(.4)"><div class="txt"><h3>Editável "coloque seu bias"</h3><p>Monte o calendário com a foto de quem você quiser.</p><span class="selo">Liberado em breve</span></div></div>' +
+    '</div>';
+  h2 += '<div class="sec"><h2>Extras</h2><span>itens adicionais</span></div><div class="lista">';
+  EXTRAS.forEach(function (x) {
+    var ok = tem(x.item);
+    h2 += '<div class="item' + (ok ? "" : " bloq") + '"><img src="' + x.img + '" alt="" loading="lazy" style="aspect-ratio:1/1"><div class="txt"><h3>' + esc(x.nome) + '</h3>' +
+      (ok ? '<span class="selo ok">✓ Você comprou</span><p>Estamos finalizando os arquivos. Eles aparecem aqui, nesta mesma área, assim que ficarem prontos.</p>'
+          : '<span class="selo off">🔒 Não incluso na sua compra</span>') + '</div></div>';
+  });
+  h2 += '</div>' + dicaImpressao();
+  c.innerHTML = h2;
+  Array.prototype.forEach.call(c.querySelectorAll(".grupo"), function (b) {
+    b.onclick = function () { estado.grupo = b.getAttribute("data-g"); location.hash = estado.grupo; render(); window.scrollTo(0, 0); };
+  });
+}
+
+function dicaImpressao() {
+  return '<div class="sec"><h2>Dica de impressão</h2></div><div class="dica">Imprima em <b>tamanho real (100%)</b>, sem "ajustar à página". ' +
+    'Não tem impressora? Leve o PDF pelo celular numa papelaria ou gráfica. Pode imprimir quantas vezes quiser.</div>' +
+    '<p class="suporte">Precisa de ajuda? <a href="mailto:' + SUPORTE + '">' + SUPORTE + '</a></p>';
+}
+
+window.addEventListener("hashchange", function () {
+  var id = location.hash.replace("#", "");
+  if (!$("tela-app").classList.contains("oculto")) { estado.grupo = id || null; render(); }
+});
+
+// já entrou antes neste aparelho: confere de novo (estorno tira o acesso)
+(function () {
+  var salvo = ""; try { salvo = localStorage.getItem("kp_email") || ""; } catch (e) {}
+  var q = new URLSearchParams(location.search).get("email");
+  var email = (q || salvo || "").trim().toLowerCase();
+  if (!email) return;
+  $("email").value = email;
+  consultar(email).then(function (r) {
+    if (r && r.itens && r.itens.length) { estado.grupo = location.hash.replace("#", "") || null; abrir(email, r); }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
