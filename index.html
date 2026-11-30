@@ -153,6 +153,7 @@ form.sup textarea{min-height:120px;resize:vertical}
 .suporte-rod{margin-top:26px;text-align:center;font-size:.85rem;color:var(--tinta2)}
 .suporte-rod a{font-weight:800;color:var(--lilas)}
 </style>
+<script src="dorama.js"></script>
 </head>
 <body>
 
@@ -308,6 +309,8 @@ function render() {
   else if (r.indexOf("g-") === 0) c.innerHTML = telaGrupo(r.slice(2));
   else if (r === "suporte") { c.innerHTML = telaSuporte(); ligarSuporte(); }
   else if (r === "app") { c.innerHTML = telaApp(); ligarApp(); }
+  else if (r === "dorama") c.innerHTML = tem("dorama") ? telaDorama() : telaInicio();
+  else if (r.indexOf("dk-") === 0) c.innerHTML = tem("dorama") ? telaDoramaCal(r.slice(3)) : telaInicio();
   else if (prod(r) && r !== "calendarios") c.innerHTML = telaProduto(prod(r));
   else c.innerHTML = telaInicio();
   ligarCliques(c);
@@ -398,6 +401,50 @@ function telaProduto(p) {
   if (p.arquivos.some(function (a) { return /ZIP/.test(a.tipo); }))
     h += '<div class="dica" style="margin-top:14px"><b>Arquivos .ZIP:</b> no celular, abra o arquivo baixado no app <b>Arquivos</b> e toque em <b>Extrair</b>. As capas vêm <b>com sangria</b> (para gráfica) e <b>sem sangria</b> (para imprimir em casa).</div>';
   return h + rodape();
+}
+
+/* ---------- Super Kit Dorama (dados em dorama.js, gerados por entregaveis/super-kit-dorama/monta-app.cjs) ---------- */
+var DORAMA_EST = [
+  { id: "chibi", nome: "Chibi de mesa", desc: "O casal em versão chibi, em pé na mesa. Papel firme (180 a 250 g)." },
+  { id: "folhinha", nome: "Folhinha de 1 página", desc: "O ano todo numa folha só. Couché 150 g ou sulfite 90 a 120 g." },
+  { id: "polaroid", nome: "Mini polaroid", desc: "Uma cartinha por mês no cavalete de papel. Papel firme ou fotográfico." },
+  { id: "recorte", nome: "Recorte que vai juntando", desc: "O elenco recortado, de pé, mês a mês. Papel firme." },
+  { id: "parede", nome: "De parede", desc: "Capa, página do casal e 12 meses. Couché 150 g ou sulfite 120 g." }
+];
+function dLista() { return (window.DORAMA || []).slice().sort(function (a, b) { return a.ordem - b.ordem; }); }
+function dBaixar(a, txt) { return '<a class="btn" href="' + a.url + '" target="_blank" rel="noopener" download>' + txt + ' · PDF ' + String(a.mb).replace(".", ",") + ' MB</a>'; }
+function telaDorama() {
+  var L = dLista(), cal = L.filter(function (d) { return d.cal; }), pc = L.filter(function (d) { return d.pc; }), ag = L.filter(function (d) { return d.agenda; });
+  var h = voltar("inicio", "Início") + '<div class="cab" style="--c1:#e0457b;--c2:#7a1e4a"><span class="bolinha"></span><div><h2 class="dela">Super Kit Dorama</h2><small>100 photocards · 50 calendários · 20 agendas</small></div></div>';
+  if (cal.length < 10 || pc.length < 10 || ag.length < 20)
+    h += '<div class="dica" style="margin:12px 0">⏳ <b>O kit está chegando aos poucos.</b> Já liberamos ' + cal.length + ' de 10 doramas nos calendários, ' + pc.length + ' de 10 nos photocards e ' + ag.length + ' de 20 agendas. Os outros entram aqui nas próximas horas, é só voltar com o mesmo e-mail.</div>';
+  if (cal.length) {
+    h += '<div class="sec"><h2 class="dela">Calendários 2027</h2><span>5 estilos em cada</span></div><div class="grupos">';
+    cal.forEach(function (d) { h += '<button class="grupo" style="--c1:' + d.cor + '" data-ir="dk-' + d.id + '"><img src="img/dorama/' + d.id + '-chibi.webp" alt="' + esc(d.nome) + '" loading="lazy"><span class="nome"><b>' + esc(d.nome) + '</b><small>5 calendários</small></span></button>'; });
+    h += '</div>';
+  }
+  if (pc.length) {
+    h += '<div class="sec"><h2 class="dela">Photocards</h2><span>10 por dorama · 5,5 × 8,5 cm</span></div><div class="lista">';
+    pc.forEach(function (d) { h += '<div class="item"><img src="img/dorama/' + d.id + '-pc.webp" alt="" loading="lazy"><div class="txt"><h3>' + esc(d.nome) + '</h3><p>Frente e verso, com linha de corte. Imprima em frente e verso, borda longa.</p><div class="btns">' + dBaixar(d.pc, "Baixar") + '</div></div></div>'; });
+    h += '</div>';
+  }
+  if (ag.length) {
+    h += '<div class="sec"><h2 class="dela">Agendas 2027</h2><span>A5 · mensal, semanal e páginas de fã</span></div><div class="lista">';
+    ag.forEach(function (d) { h += '<div class="item"><img src="img/dorama/' + d.id + '-agenda.webp" alt="" loading="lazy"><div class="txt"><h3>' + esc(d.nome) + '</h3><p>87 páginas em A5. Imprima em A4 "2 páginas por folha" ou leve numa gráfica.</p><div class="btns">' + dBaixar(d.agenda, "Baixar") + '</div></div></div>'; });
+    h += '</div>';
+  }
+  h += '<div class="sec"><h2 class="dela">Dica</h2></div><div class="dica">Imprima em <b>tamanho real (100%)</b>, sem "ajustar à página". Sem impressora? Leve o PDF pelo celular numa papelaria ou gráfica.</div>';
+  return h + rodape();
+}
+function telaDoramaCal(id) {
+  var d = dLista().filter(function (x) { return x.id === id && x.cal; })[0];
+  if (!d) return telaDorama();
+  var h = voltar("dorama", "Super Kit Dorama") + '<div class="cab" style="--c1:' + d.cor + '"><span class="bolinha"></span><div><h2 class="dela">' + esc(d.nome) + '</h2><small>' + esc(d.elenco) + ' · 12 meses de 2027</small></div></div><div class="lista" style="margin-top:12px">';
+  DORAMA_EST.forEach(function (s) {
+    var a = d.cal[s.id];
+    h += '<div class="item"><img src="img/dorama/' + d.id + '-' + s.id + '.webp" alt="" loading="lazy"><div class="txt"><h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p><div class="btns">' + dBaixar(a, "Baixar") + '</div></div></div>';
+  });
+  return h + '</div><div class="dica" style="margin-top:14px">O molde do cavalete da polaroid e o passo a passo de montagem estão em <a href="#calendarios" style="font-weight:800;color:var(--lilas)">Calendários K-pop → Imprimir e montar</a>.</div>' + rodape();
 }
 
 /* ---------- suporte ---------- */
