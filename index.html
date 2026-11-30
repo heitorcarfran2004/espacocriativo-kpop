@@ -236,7 +236,10 @@ var PRODUTOS = [
     ] }
 ];
 // e-mails de teste, só em localhost
-var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas"] };
+// Super Kit Dorama (30/11): upsell/downsell externo (espacocriativo-kpopupsell). Só aparece para quem comprou; os arquivos entram aqui quando ficarem prontos.
+PRODUTOS.push({ item: "dorama", nome: "Super Kit Dorama", capa: "img/bump-dorama.jpg", sub: "100 photocards · 50 calendários · 20 agendas", soComprador: true, arquivos: [],
+  aviso: "Seu Super Kit Dorama está nos últimos ajustes. Os photocards, calendários e agendas aparecem aqui assim que ficarem prontos, e avisamos você por e-mail. É só voltar neste app com o mesmo e-mail." });
+var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas", "dorama"] };
 var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 var NO_APP = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 // iPad novo se apresenta como Mac: conta como iOS se tiver toque
@@ -327,6 +330,7 @@ function telaInicio() {
   h += '<div class="sec"><h2 class="dela">Meus conteúdos</h2><span>toque para abrir</span></div><div class="produtos">';
   PRODUTOS.forEach(function (p) {
     var ok = tem(p.item);
+    if (p.soComprador && !ok) return;
     h += '<button class="prod' + (ok ? "" : " bloq") + '" data-ir="' + p.item + '"><img src="' + p.capa + '" alt="" loading="lazy">' +
       (ok ? "" : '<span class="cadeado">🔒 Bloqueado</span>') +
       '<span class="info"><b>' + esc(p.nome) + '</b><small style="color:var(--tinta2);font-size:.76rem">' + esc(p.sub) + '</small>' +
@@ -372,6 +376,7 @@ function telaGrupo(id) {
 
 function telaProduto(p) {
   var h = voltar("inicio", "Início");
+  if (!tem(p.item) && p.soComprador) return telaInicio();
   if (!tem(p.item)) {
     var cupom = cupomLiberado();
     h += '<div class="bloqueio" style="margin-top:14px"><img src="' + p.capa + '" alt=""><div class="txt"><span class="selo off">🔒 Ainda não está na sua conta</span>' +
@@ -388,6 +393,7 @@ function telaProduto(p) {
     h += '<div class="item"><img src="' + a.img + '" alt="" loading="lazy"><div class="txt"><h3>' + esc(a.nome) + '</h3><p>' + esc(a.desc) + '</p>' +
       '<div class="btns"><a class="btn" href="' + a.url + '" target="_blank" rel="noopener" download>Baixar · ' + esc(a.tipo) + '</a></div></div></div>';
   });
+  if (!p.arquivos.length && p.aviso) h += '<div class="dica">⏳ ' + esc(p.aviso) + '</div>';
   h += '</div>';
   if (p.arquivos.some(function (a) { return /ZIP/.test(a.tipo); }))
     h += '<div class="dica" style="margin-top:14px"><b>Arquivos .ZIP:</b> no celular, abra o arquivo baixado no app <b>Arquivos</b> e toque em <b>Extrair</b>. As capas vêm <b>com sangria</b> (para gráfica) e <b>sem sangria</b> (para imprimir em casa).</div>';

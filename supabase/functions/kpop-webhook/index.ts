@@ -21,6 +21,9 @@ const AVULSOS: Record<string, string> = {
   "6b0c6371e49aece26259f7f5": "photocards", // pay.wiapy.com/NhAF-SmLFe  R$ 12,90
   "6b0c63722dd5c3d21759a100": "agendas",    // pay.wiapy.com/RfjtEuyP-z  R$ 14,90
   "6b0c63727913384a3739dbf9": "kit-aulas",  // pay.wiapy.com/Z3K3UhyyEN  R$ 12,90
+  // upsell externo do pack (30/11): espacocriativo-kpopupsell.vercel.app -> /dows
+  "6b0d1d3e2dd5c3d21773f385": "dorama",     // Super Kit Dorama R$ 19,90 (upsell)
+  "6b0d1d3fe49aece262753ca3": "dorama",     // Super Kit Dorama R$ 9,90 (downsell)
 };
 const STATUS: Record<string, string> = {
   paid: "paid", approved: "paid", refunded: "refunded", chargedback: "chargeback", chargeback: "chargeback",
@@ -29,7 +32,12 @@ const STATUS: Record<string, string> = {
 export function itensDoPagamento(corpo: any): { item: string; origem: string }[] {
   const ck = corpo?.checkout?.id || corpo?.checkout?._id;
   if (AVULSOS[ck]) return [{ item: AVULSOS[ck], origem: ck }];
-  if (ck !== CHECKOUT) return [];
+  if (ck !== CHECKOUT) {
+    // upsell: por garantia, se o id do upsell aparecer em outro campo do corpo (produto, oferta), também libera
+    const txt = JSON.stringify(corpo || {});
+    const up = ["6b0d1d3e2dd5c3d21773f385", "6b0d1d3fe49aece262753ca3"].find((id) => txt.includes(id));
+    return up ? [{ item: "dorama", origem: up }] : [];
+  }
   const out = [{ item: "calendarios", origem: ck }];
   const vistos = new Set<string>();
   for (const b of corpo?.checkout?.orderbump || []) {
