@@ -9,12 +9,18 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 // checkout do pack: as duas ofertas (R$ 17,90 Obq5S5FvEqD_ e back R$ 9,90 G6awZ-xeS) liberam o pack
 const CHECKOUT = "6b09b756f3f790ea29d82ba3";
+// checkout próprio do Super Kit Dorama 2027 (05/12): R$ 17,90 4hx--U0V6rT e back R$ 9,90 JvHdrDStB1 liberam o kit
+const DORAMA = "6b149159fb6a0fc44c7770f4";
+// checkout principal -> item que ele libera (os bumps de cada um saem do mapa BUMPS)
+const PRINCIPAIS: Record<string, string> = { [CHECKOUT]: "calendarios", [DORAMA]: "dorama" };
 // order bump (id do bump e, por garantia, id do conteúdo entregável) -> item
 const BUMPS: Record<string, string> = {
   "6b0bb0d3e49aece262402ddd": "photocards", "6b0bb0cd2dd5c3d217417ea2": "photocards",
   "6b0bb0d7a5252771b0010c1a": "agendas", "6b0bb0cd2dd5c3d217417eb7": "agendas",
   "6b0bb0dda5252771b0010de6": "kit-aulas", "6b0bb0cd7913384a3720a699": "kit-aulas",
-  // 6b0bb2117913384a3720b615 = Entrega Imediata no WhatsApp: não libera nada
+  // bump do checkout do Dorama (05/12): +50 Calendários K-pop 2027 (entregável = o pack K-pop)
+  "6b149153fb6a0fc44c776f61": "calendarios",
+  // 6b0bb2117913384a3720b615 e 6b1491531d5a3298cc412d86 = Entrega Imediata no WhatsApp: não liberam nada
 };
 // checkouts avulsos do botão "Desbloquear" do app (29/11, cupom KPOP30)
 const AVULSOS: Record<string, string> = {
@@ -32,14 +38,14 @@ const STATUS: Record<string, string> = {
 export function itensDoPagamento(corpo: any): { item: string; origem: string }[] {
   const ck = corpo?.checkout?.id || corpo?.checkout?._id;
   if (AVULSOS[ck]) return [{ item: AVULSOS[ck], origem: ck }];
-  if (ck !== CHECKOUT) {
+  if (!PRINCIPAIS[ck]) {
     // upsell: por garantia, se o id do upsell aparecer em outro campo do corpo (produto, oferta), também libera
     const txt = JSON.stringify(corpo || {});
     const up = ["6b0d1d3e2dd5c3d21773f385", "6b0d1d3fe49aece262753ca3"].find((id) => txt.includes(id));
     return up ? [{ item: "dorama", origem: up }] : [];
   }
-  const out = [{ item: "calendarios", origem: ck }];
-  const vistos = new Set<string>();
+  const out = [{ item: PRINCIPAIS[ck], origem: ck }];
+  const vistos = new Set<string>([PRINCIPAIS[ck]]);
   for (const b of corpo?.checkout?.orderbump || []) {
     const id = b?.id || b?._id || b;
     const item = BUMPS[id];

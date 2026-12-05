@@ -161,7 +161,7 @@ form.sup textarea{min-height:120px;resize:vertical}
   <button class="btn branco baixar-topo" id="baixar-login" type="button">📲 Baixar o app</button>
   <form class="caixa" id="form-login" novalidate>
     <span class="kicker">Área de acesso</span>
-    <h1 class="dela">Calendários <em style="white-space:nowrap">K-pop 2027</em></h1>
+    <h1 class="dela" id="login-tit">Calendários <em style="white-space:nowrap">K-pop 2027</em></h1>
     <p>Digite o <b>mesmo e-mail que você usou na compra</b> para abrir os seus conteúdos.</p>
     <input type="email" id="email" placeholder="seuemail@gmail.com" autocomplete="email" inputmode="email" required>
     <button class="btn" type="submit" id="entrar">Entrar</button>
@@ -170,7 +170,7 @@ form.sup textarea{min-height:120px;resize:vertical}
 </section>
 
 <div id="tela-app" class="oculto">
-  <header class="topo"><div class="marca dela">Calendários <span class="grad" style="white-space:nowrap">K-pop 2027</span></div><button id="sair">Sair</button></header>
+  <header class="topo"><div class="marca dela" id="marca">Calendários <span class="grad" style="white-space:nowrap">K-pop 2027</span></div><button id="sair">Sair</button></header>
   <main id="conteudo"></main>
   <nav class="nav" id="nav">
     <button data-ir="inicio"><i>🏠</i>Início</button>
@@ -211,7 +211,8 @@ var ESTILOS = [
 ];
 // produtos do app: o pack (sempre liberado para quem compra) e os 3 extras (order bump ou checkout avulso com cupom de 30% de uso único)
 var PRODUTOS = [
-  { item: "calendarios", nome: "Calendários K-pop 2027", capa: "img/bts-chibi.webp", sub: "50 calendários + bônus" },
+  { item: "calendarios", nome: "Calendários K-pop 2027", capa: "img/bts-chibi.webp", sub: "50 calendários + bônus", preco: 17.90, checkout: "https://pay.wiapy.com/Obq5S5FvEqD_", semCupom: true,
+    vantagens: ["50 calendários 2027: BTS, Stray Kids, BLACKPINK, TWICE e mais 6 grupos", "Os mesmos 5 estilos do seu kit de dorama", "Bônus: calendários das Guerreiras do K-pop"] },
   { item: "photocards", nome: "Photocards K-pop", capa: "img/bump-photocards.jpg", sub: "58 folhas para imprimir", preco: 12.90, checkout: "https://pay.wiapy.com/NhAF-SmLFe",
     vantagens: ["58 folhas de photocards no tamanho oficial 5,5 × 8,5 cm", "Membros de vários grupos", "PDF pronto para imprimir e recortar"],
     arquivos: [{ nome: "Photocards K-pop (58 folhas)", desc: "Tamanho oficial 5,5 × 8,5 cm. PDF grande (430 MB): baixe no Wi-Fi.", img: "img/x-photocards.webp", url: "https://cdn.cdnwiapy.com.br/static/679a7c830606428ba0652d1d/458b567675f826ee22e2_-_kpop-bumps-photocards-kpop-5-5x8-5.pdf", tipo: "PDF" }] },
@@ -240,13 +241,17 @@ var PRODUTOS = [
 // Super Kit Dorama (30/11): upsell/downsell externo (espacocriativo-kpopupsell). Só aparece para quem comprou; os arquivos entram aqui quando ficarem prontos.
 PRODUTOS.push({ item: "dorama", nome: "Super Kit Dorama", capa: "img/bump-dorama.jpg", sub: "100 photocards · 50 calendários · 20 agendas", soComprador: true, arquivos: [],
   aviso: "Seu Super Kit Dorama está nos últimos ajustes. Os photocards, calendários e agendas aparecem aqui assim que ficarem prontos, e avisamos você por e-mail. É só voltar neste app com o mesmo e-mail." });
-var TESTE = { "teste@kpop.com": ["calendarios"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas", "dorama"] };
+var TESTE = { "teste@kpop.com": ["calendarios"], "dorama@kpop.com": ["dorama"], "tudo@kpop.com": ["calendarios", "photocards", "agendas", "kit-aulas", "dorama"] };
 var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 var NO_APP = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 // iPad novo se apresenta como Mac: conta como iOS se tiver toque
 var IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 var estado = { email: "", nome: "", itens: [] };
+var VEIO_DORAMA = /(^|[?&])p=dorama(&|$)/.test(location.search);
+try { if (VEIO_DORAMA) localStorage.setItem("kp_p", "dorama"); else VEIO_DORAMA = localStorage.getItem("kp_p") === "dorama"; } catch (e) {}
+if (VEIO_DORAMA) document.getElementById("login-tit").innerHTML = 'Super Kit <em style="white-space:nowrap">Dorama 2027</em>';
+function soDorama() { return tem("dorama") && !tem("calendarios"); }
 var pedidoInstalar = null;
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -289,6 +294,10 @@ $("sair").onclick = function () { try { localStorage.removeItem("kp_email"); } c
 function abrir(email, r) {
   estado.email = email; estado.nome = (r.nome || "").trim().split(" ")[0]; estado.itens = r.itens || [];
   $("tela-login").classList.add("oculto"); $("tela-app").classList.remove("oculto");
+  if (soDorama()) {
+    $("marca").innerHTML = 'Super Kit <span class="grad" style="white-space:nowrap">Dorama 2027</span>';
+    var bn = document.querySelector('#nav button[data-ir="calendarios"]'); if (bn) bn.setAttribute("data-ir", "dorama");
+  }
   render();
   setTimeout(oferecerNotificacoes, 1200);
 }
@@ -303,10 +312,10 @@ function render() {
   var r = rota(), c = $("conteudo");
   Array.prototype.forEach.call(document.querySelectorAll("#nav button"), function (b) {
     var alvo = b.getAttribute("data-ir");
-    b.classList.toggle("ativo", alvo === r || (alvo === "calendarios" && r.indexOf("g-") === 0));
+    b.classList.toggle("ativo", alvo === r || (alvo === "calendarios" && r.indexOf("g-") === 0) || (alvo === "dorama" && r.indexOf("dk-") === 0));
   });
-  if (r === "calendarios") c.innerHTML = telaCalendarios();
-  else if (r.indexOf("g-") === 0) c.innerHTML = telaGrupo(r.slice(2));
+  if (r === "calendarios") c.innerHTML = tem("calendarios") ? telaCalendarios() : telaProduto(prod("calendarios"));
+  else if (r.indexOf("g-") === 0) c.innerHTML = tem("calendarios") ? telaGrupo(r.slice(2)) : telaProduto(prod("calendarios"));
   else if (r === "suporte") { c.innerHTML = telaSuporte(); ligarSuporte(); }
   else if (r === "app") { c.innerHTML = telaApp(); ligarApp(); }
   else if (r === "dorama") c.innerHTML = tem("dorama") ? telaDorama() : telaInicio();
@@ -325,6 +334,7 @@ function voltar(alvo, txt) { return '<button class="voltar" data-ir="' + alvo + 
 function rodape() { return '<p class="suporte-rod">Precisa de ajuda? <a href="#suporte">Fale com o suporte</a></p>'; }
 
 function telaInicio() {
+  if (soDorama()) return telaInicioDorama();
   var h = '<section class="hero"><div class="txt"><span class="kicker">Seu pack</span>' +
     '<h1 class="dela">' + (estado.nome ? "Oi, " + esc(estado.nome) + "!<br>" : "") + '<span class="grad">2027</span> com o seu bias</h1>' +
     '<p>50 calendários dos 10 grupos, prontos para imprimir.</p>' +
@@ -340,6 +350,32 @@ function telaInicio() {
       '<span class="acao">' + (ok ? "Acessar →" : "Desbloquear →") + '</span></span></button>';
   });
   h += '</div><div class="sec"><h2 class="dela">Atalhos</h2></div><div class="atalhos">' +
+    '<button class="atalho" data-ir="app"><i>📲</i>Baixar o app</button>' +
+    '<button class="atalho" data-ir="app"><i>🔔</i>Notificações</button>' +
+    '<button class="atalho" data-ir="suporte"><i>💬</i>Suporte</button></div>';
+  return h + rodape();
+}
+
+function cardsProdutos(lista) {
+  var h = '<div class="sec"><h2 class="dela">Meus conteúdos</h2><span>toque para abrir</span></div><div class="produtos">';
+  lista.forEach(function (p) {
+    var ok = tem(p.item);
+    if (p.soComprador && !ok) return;
+    h += '<button class="prod' + (ok ? "" : " bloq") + '" data-ir="' + p.item + '"><img src="' + p.capa + '" alt="" loading="lazy">' +
+      (ok ? "" : '<span class="cadeado">🔒 Bloqueado</span>') +
+      '<span class="info"><b>' + esc(p.nome) + '</b><small style="color:var(--tinta2);font-size:.76rem">' + esc(p.sub) + '</small>' +
+      '<span class="acao">' + (ok ? "Acessar →" : "Desbloquear →") + '</span></span></button>';
+  });
+  return h + '</div>';
+}
+function telaInicioDorama() {
+  var h = '<section class="hero"><div class="txt"><span class="kicker">Seu kit</span>' +
+    '<h1 class="dela">' + (estado.nome ? "Oi, " + esc(estado.nome) + "!<br>" : "") + '<span class="grad">2027</span> com o seu dorama</h1>' +
+    '<p>50 calendários, 100 photocards e 20 agendas, prontos para imprimir.</p>' +
+    '<button class="btn branco" data-ir="dorama">Abrir meu kit →</button></div>' +
+    '<div class="mosaico"><img class="m1" src="img/dorama/rainha-das-lagrimas-parede.webp" alt=""><img class="m2" src="img/dorama/pousando-no-amor-folhinha.webp" alt=""><img class="m3" src="img/dorama/beleza-verdadeira-chibi.webp" alt=""></div></section>';
+  h += cardsProdutos([prod("dorama")].concat(PRODUTOS.filter(function (p) { return p.item !== "dorama"; })));
+  h += '<div class="sec"><h2 class="dela">Atalhos</h2></div><div class="atalhos">' +
     '<button class="atalho" data-ir="app"><i>📲</i>Baixar o app</button>' +
     '<button class="atalho" data-ir="app"><i>🔔</i>Notificações</button>' +
     '<button class="atalho" data-ir="suporte"><i>💬</i>Suporte</button></div>';
@@ -381,11 +417,11 @@ function telaProduto(p) {
   var h = voltar("inicio", "Início");
   if (!tem(p.item) && p.soComprador) return telaInicio();
   if (!tem(p.item)) {
-    var cupom = cupomLiberado();
+    var cupom = !p.semCupom && cupomLiberado();
     h += '<div class="bloqueio" style="margin-top:14px"><img src="' + p.capa + '" alt=""><div class="txt"><span class="selo off">🔒 Ainda não está na sua conta</span>' +
       '<h2 class="dela">' + esc(p.nome) + '</h2><ul>' + p.vantagens.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul>' +
       '<div class="preco">Pagamento único: <b>' + reais(p.preco) + '</b>' + (cupom ? ' · com o cupom fica <b style="color:var(--rosa)">' + reais(p.preco * 0.7) + '</b>' : "") + '</div>' +
-      (cupom ? '<div class="cupom"><div><small style="color:var(--tinta2);font-weight:700">Seu cupom de 30% OFF (uso único)</small><br><code>' + meuCupom() + '</code></div><button class="btn claro" data-copiar="' + meuCupom() + '">Copiar</button></div>'
+      (p.semCupom ? '' : cupom ? '<div class="cupom"><div><small style="color:var(--tinta2);font-weight:700">Seu cupom de 30% OFF (uso único)</small><br><code>' + meuCupom() + '</code></div><button class="btn claro" data-copiar="' + meuCupom() + '">Copiar</button></div>'
              : '<div class="dica">🔔 <b>Ative as notificações</b> e ganhe um cupom de <b>30% OFF</b> para desbloquear. <a href="#app" style="font-weight:800;color:var(--lilas)">Ativar agora</a></div>') +
       '<a class="btn cheio" href="' + p.checkout + '" target="_blank" rel="noopener">Desbloquear agora</a>' +
       '<p style="font-size:.78rem;color:var(--tinta2)">Use o mesmo e-mail (<b>' + esc(estado.email) + '</b>) na compra: o conteúdo aparece aqui sozinho em até 2 minutos.</p></div></div>';
@@ -418,6 +454,9 @@ function telaDorama() {
   var h = voltar("inicio", "Início") + '<div class="cab" style="--c1:#e0457b;--c2:#7a1e4a"><span class="bolinha"></span><div><h2 class="dela">Super Kit Dorama</h2><small>100 photocards · 50 calendários · 20 agendas</small></div></div>';
   if (cal.length < 10 || pc.length < 10 || ag.length < 20)
     h += '<div class="dica" style="margin:12px 0">⏳ <b>O kit está chegando aos poucos.</b> Já liberamos ' + cal.length + ' de 10 doramas nos calendários, ' + pc.length + ' de 10 nos photocards e ' + ag.length + ' de 20 agendas. Os outros entram aqui nas próximas horas, é só voltar com o mesmo e-mail.</div>';
+  h += '<div class="sec"><h2 class="dela">Imprimir e montar</h2><span>comece por aqui</span></div><div class="montar">' +
+    '<div class="item"><img src="img/como-imprimir.webp" alt="" loading="lazy"><div class="txt"><h3>Como imprimir e montar + cavalete</h3><p>O papel certo de cada estilo, o passo a passo e o molde do cavalete da mini polaroid.</p>' +
+    '<div class="btns"><a class="btn" href="pdf/como-imprimir-e-cavalete.pdf" target="_blank" rel="noopener">Abrir</a><a class="btn claro" href="pdf/como-imprimir-e-cavalete.pdf" download>Baixar</a></div></div></div></div>';
   if (cal.length) {
     h += '<div class="sec"><h2 class="dela">Calendários 2027</h2><span>5 estilos em cada</span></div><div class="grupos">';
     cal.forEach(function (d) { h += '<button class="grupo" style="--c1:' + d.cor + '" data-ir="dk-' + d.id + '"><img src="img/dorama/' + d.id + '-chibi.webp" alt="' + esc(d.nome) + '" loading="lazy"><span class="nome"><b>' + esc(d.nome) + '</b><small>5 calendários</small></span></button>'; });
