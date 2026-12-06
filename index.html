@@ -153,6 +153,9 @@ form.sup textarea{min-height:120px;resize:vertical}
 .suporte-rod{margin-top:26px;text-align:center;font-size:.85rem;color:var(--tinta2)}
 .suporte-rod a{font-weight:800;color:var(--lilas)}
 </style>
+<script>window.RASTREIO = { app: "kpop", email: function () { return (window.estado && estado.email) || localStorage.getItem("kp_email"); },
+  item: function (href) { var p = (window.PRODUTOS || []).filter(function (x) { return x.checkout && href.indexOf(x.checkout) === 0; })[0]; return p && p.item; } };</script>
+<script src="/rastreio.js?v=1"></script>
 <script src="dorama.js"></script>
 </head>
 <body>
@@ -282,6 +285,7 @@ $("form-login").addEventListener("submit", function (ev) {
       return;
     }
     try { localStorage.setItem("kp_email", email); } catch (e) {}
+    RASTREIO.ev("login");
     abrir(email, r);
   }).catch(function () {
     f.classList.remove("carregando"); $("entrar").textContent = "Entrar";
@@ -417,6 +421,7 @@ function telaProduto(p) {
   var h = voltar("inicio", "Início");
   if (!tem(p.item) && p.soComprador) return telaInicio();
   if (!tem(p.item)) {
+    RASTREIO.ev("viu_bloqueado", p.item);
     var cupom = !p.semCupom && cupomLiberado();
     h += '<div class="bloqueio" style="margin-top:14px"><img src="' + p.capa + '" alt=""><div class="txt"><span class="selo off">🔒 Ainda não está na sua conta</span>' +
       '<h2 class="dela">' + esc(p.nome) + '</h2><ul>' + p.vantagens.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul>' +
