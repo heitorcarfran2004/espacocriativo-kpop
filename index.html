@@ -304,6 +304,7 @@ function abrir(email, r) {
   }
   render();
   setTimeout(oferecerNotificacoes, 1200);
+  if (window.PROMO_FLUT && PROMO_FLUT.iniciar) PROMO_FLUT.iniciar();
 }
 
 /* ---------- telas ---------- */
@@ -664,5 +665,21 @@ function copiar(txt, botao) {
   }).catch(function () {});
 })();
 </script>
+<script>
+// aviso flutuante de desconto (10/12): extras que a pessoa ainda não tem, com o cupom de 30% das notificações (promo-flut.js)
+window.PROMO_FLUT = { app: "kpop", tempos: [15, 90, 300], cor: "#e6007e", icone: "/icones/icone-192.png",
+  logado: function () { return !!estado.email; },
+  ocupado: function () { return !$("modal").classList.contains("oculto"); },
+  itens: function () {
+    var podePush = PUSH_OK && Notification.permission !== "denied";
+    return PRODUTOS.filter(function (p) { return p.checkout && p.preco && !p.semCupom && !p.soComprador && !tem(p.item); }).map(function (p) {
+      var por = Math.round(p.preco * 70) / 100;
+      if (cupomLiberado()) return { id: p.item, titulo: p.nome, capa: p.capa, de: p.preco, por: por, selo: "🎁 Seu cupom de 30% OFF", botao: "Use o cupom " + meuCupom() + " →", link: p.checkout };
+      if (podePush) return { id: p.item, titulo: p.nome, capa: p.capa, de: p.preco, por: por, selo: "🔔 30% OFF pra você", botao: "Ativar notificações e ganhar →", acao: oferecerNotificacoes };
+      return { id: p.item, titulo: p.nome, capa: p.capa, por: p.preco, selo: "✨ Libere agora", link: p.checkout };
+    });
+  } };
+</script>
+<script src="promo-flut.js?v=1"></script>
 </body>
 </html>

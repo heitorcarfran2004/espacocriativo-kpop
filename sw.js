@@ -38,6 +38,7 @@ self.addEventListener("push", function (e) {
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || "/";
+  if (/^https?:/.test(url) && new URL(url).origin !== self.location.origin) { e.waitUntil(self.clients.openWindow(url)); return; } // oferta: abre o checkout
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (ws) {
     for (var i = 0; i < ws.length; i++) { if ("focus" in ws[i]) { ws[i].navigate(url); return ws[i].focus(); } }
     return self.clients.openWindow(url);
